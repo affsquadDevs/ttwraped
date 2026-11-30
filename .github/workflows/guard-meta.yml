@@ -1,0 +1,39 @@
+name: Guard SEO meta
+
+# Fails if the SEO-critical home/analyze/example meta titles & descriptions in
+# any locale dictionary drift from the locked snapshot (scripts/locked-meta.json).
+# Catches both accidental automated edits and manual overwrites.
+#
+# To change a locked value on purpose: edit the dictionary, run
+# `node scripts/check-locked-meta.mjs --update`, and commit the updated
+# scripts/locked-meta.json in the same change.
+#
+# NOTE: a push made by GITHUB_TOKEN (e.g. the daily blog job) does not trigger
+# other workflows, so this guard runs on human pushes and PRs. To make it
+# blocking, add a branch-protection rule on `main` that requires the
+# "verify" check from this workflow.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/i18n/dictionaries/**'
+      - 'scripts/check-locked-meta.mjs'
+      - 'scripts/locked-meta.json'
+      - '.github/workflows/guard-meta.yml'
+  pull_request:
+    paths:
+      - 'lib/i18n/dictionaries/**'
+      - 'scripts/check-locked-meta.mjs'
+      - 'scripts/locked-meta.json'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify locked SEO meta
+        run: node scripts/check-locked-meta.mjs

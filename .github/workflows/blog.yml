@@ -50,6 +50,19 @@ jobs:
           ANTHROPIC_MODEL: claude-opus-4-8
         run: node scripts/generate-blog.mjs --count "${{ inputs.count || '2' }}"
 
+      # Safety net: the blog job must only ever create blog posts. If generation
+      # touched anything outside lib/blog/ (e.g. a locale dictionary, SEO meta,
+      # a component), abort instead of committing it.
+      - name: Guard — blog job must not touch non-blog files
+        if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.run == 'true'
+        run: |
+          STRAY=$(git status --porcelain -- . ':!lib/blog/posts' ':!lib/blog/registry.ts')
+          if [ -n "$STRAY" ]; then
+            echo "::error::Blog job modified files outside lib/blog/ — refusing to commit:"
+            echo "$STRAY"
+            exit 1
+          fi
+
       - name: Commit & push
         id: commit
         if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.run == 'true'

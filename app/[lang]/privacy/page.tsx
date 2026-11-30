@@ -8,7 +8,7 @@ import LegalSections from '@/app/components/LegalSections'
 export async function generateMetadata({ params }: { params: { lang: string } }): Promise<Metadata> {
   const locale = toLocale(params.lang)
   const dict = await getDictionary(locale)
-  return pageMetadata({ locale, path: '/privacy', title: dict.meta.privacy.title, description: dict.meta.privacy.description })
+  return pageMetadata({ locale, path: '/privacy', title: dict.meta.privacy.title, description: dict.meta.privacy.description, noindex: true })
 }
 
 export default async function PrivacyPage({ params }: { params: { lang: string } }) {

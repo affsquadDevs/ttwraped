@@ -346,19 +346,19 @@ export const dictionary = {
 
   meta: {
     home: {
-      title: 'TikTok Wrapped — Free TikTok Stats & Recap',
+      title: 'Your 2026 TikTok Wrapped — Watch Time, Top Creators & Rank',
       description:
-        'See your TikTok Wrapped: watch time, top searches, favorite creators & a fun personality rank, built from your TikTok data export. Free, private, no login — your file never leaves your browser. Unofficial tool.',
+        'See your year on TikTok, revealed: watch time, top searches, favorite creators and a fun personality rank — built from your own data export. Free, private, and unofficial (not affiliated with TikTok).',
     },
     analyze: {
-      title: 'Analyze Your TikTok Data Export — Upload & Get Your Stats',
+      title: 'Analyze Your TikTok Data Export — Get Your 2026 Stats & Rank',
       description:
-        'Upload your official TikTok data export (ZIP or JSON) and instantly see your watch time, top searches, favorite creators, peak hours and a personality rank. Processed privately in your browser — nothing is uploaded to a server.',
+        'Upload your TikTok data export (ZIP or JSON) and instantly see your watch time, top creators, peak hours and personality rank. Processed privately in your browser — nothing is uploaded to a server.',
     },
     example: {
-      title: 'Example TikTok Wrapped — See a Full Sample (No Upload Needed)',
+      title: 'Example TikTok Wrapped — See a Full 2026 Sample (No Upload)',
       description:
-        'See exactly what TikTok Wrapped produces from a TikTok data export: a full example with watch time, personality rank, top searches, peak hours, engagement and device stats. Sample data — no upload required.',
+        'See exactly what TikTok Wrapped reveals: a full sample with watch time, personality rank, top searches, peak hours and engagement stats. Real-looking example data — no upload required.',
     },
     about: {
       title: 'About Us - TikTok Wrapped',

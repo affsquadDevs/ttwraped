@@ -344,19 +344,19 @@ export const dictionary: Dictionary = {
 
   meta: {
     home: {
-      title: 'TikTok Wrapped — Darmowe statystyki TikTok',
+      title: 'Twoje TikTok Wrapped 2026 — czas oglądania, ulubieni twórcy i ranga',
       description:
-        'Zobacz swoje TikTok Wrapped: czas oglądania, najczęstsze wyszukiwania, ulubionych twórców i zabawny ranking osobowości — na podstawie eksportu Twoich danych z TikTok. Za darmo, prywatnie, bez logowania — Twój plik nigdy nie opuszcza przeglądarki. Narzędzie nieoficjalne.',
+        'Zobacz swój rok na TikToku: czas oglądania, najczęstsze wyszukiwania, ulubionych twórców i zabawny ranking osobowości — na podstawie Twojego eksportu danych. Bezpłatnie, prywatnie i nieoficjalnie (bez powiązania z TikTok).',
     },
     analyze: {
-      title: 'Przeanalizuj eksport swoich danych z TikTok — Prześlij i poznaj statystyki',
+      title: 'Przeanalizuj eksport danych z TikTok — poznaj statystyki i rangę 2026',
       description:
-        'Prześlij oficjalny eksport swoich danych z TikTok (ZIP lub JSON) i natychmiast zobacz swój czas oglądania, najczęstsze wyszukiwania, ulubionych twórców, godziny szczytu oraz ranking osobowości. Przetwarzane prywatnie w Twojej przeglądarce — nic nie jest wysyłane na serwer.',
+        'Prześlij eksport swoich danych z TikTok (ZIP lub JSON) i od razu zobacz czas oglądania, ulubionych twórców, godziny szczytu i ranking osobowości. Przetwarzane prywatnie w Twojej przeglądarce — nic nie trafia na serwer.',
     },
     example: {
-      title: 'Przykładowe TikTok Wrapped — Zobacz pełną próbkę (bez przesyłania)',
+      title: 'Przykładowe TikTok Wrapped — pełna próbka 2026 (bez przesyłania)',
       description:
-        'Zobacz dokładnie, co TikTok Wrapped tworzy z eksportu danych z TikTok: pełny przykład z czasem oglądania, rankingiem osobowości, najczęstszymi wyszukiwaniami, godzinami szczytu, zaangażowaniem i statystykami urządzeń. Dane przykładowe — bez konieczności przesyłania.',
+        'Zobacz dokładnie, co pokazuje TikTok Wrapped: pełny przykład z czasem oglądania, rankingiem osobowości, najczęstszymi wyszukiwaniami, godzinami szczytu i statystykami zaangażowania. Dane przykładowe — bez przesyłania.',
     },
     about: {
       title: 'O nas - TikTok Wrapped',

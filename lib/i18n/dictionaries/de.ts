@@ -344,19 +344,19 @@ export const dictionary: Dictionary = {
 
   meta: {
     home: {
-      title: 'TikTok Wrapped — Gratis TikTok-Statistiken & Rückblick',
+      title: 'Dein TikTok Wrapped 2026 — Sehzeit, Top-Creator & Persönlichkeitsrang',
       description:
-        'Entdecke dein TikTok Wrapped: Sehzeit, Top-Suchanfragen, Lieblings-Creator und ein lustiger Persönlichkeitsrang, erstellt aus deinem TikTok-Datenexport. Kostenlos, privat, ohne Login — deine Datei verlässt nie deinen Browser. Inoffizielles Tool.',
+        'Entdecke dein Jahr auf TikTok: Sehzeit, Top-Suchanfragen, Lieblings-Creator und einen unterhaltsamen Persönlichkeitsrang — aus deinem eigenen Datenexport. Kostenlos, privat und inoffiziell (nicht mit TikTok verbunden).',
     },
     analyze: {
-      title: 'Analysiere deinen TikTok-Datenexport — Hochladen & Statistiken erhalten',
+      title: 'Analysiere deinen TikTok-Datenexport — deine Statistiken & Rang 2026',
       description:
-        'Lade deinen offiziellen TikTok-Datenexport (ZIP oder JSON) hoch und sieh sofort deine Sehzeit, Top-Suchanfragen, Lieblings-Creator, Stoßzeiten und einen Persönlichkeitsrang. Privat in deinem Browser verarbeitet — nichts wird auf einen Server hochgeladen.',
+        'Lade deinen TikTok-Datenexport (ZIP oder JSON) hoch und sieh sofort deine Sehzeit, Lieblings-Creator, Stoßzeiten und deinen Persönlichkeitsrang. Privat in deinem Browser verarbeitet — nichts wird auf einen Server hochgeladen.',
     },
     example: {
-      title: 'Beispiel-TikTok Wrapped — Sieh ein vollständiges Muster (kein Upload nötig)',
+      title: 'Beispiel-TikTok Wrapped — vollständiges Muster 2026 (kein Upload)',
       description:
-        'Sieh genau, was TikTok Wrapped aus einem TikTok-Datenexport erstellt: ein vollständiges Beispiel mit Sehzeit, Persönlichkeitsrang, Top-Suchanfragen, Stoßzeiten, Engagement und Gerätestatistiken. Musterdaten — kein Upload erforderlich.',
+        'Sieh genau, was TikTok Wrapped enthüllt: ein vollständiges Beispiel mit Sehzeit, Persönlichkeitsrang, Top-Suchanfragen, Stoßzeiten und Engagement-Statistiken. Musterdaten — kein Upload erforderlich.',
     },
     about: {
       title: 'Über uns - TikTok Wrapped',

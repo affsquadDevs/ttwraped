@@ -8,7 +8,7 @@ import LegalSections from '@/app/components/LegalSections'
 export async function generateMetadata({ params }: { params: { lang: string } }): Promise<Metadata> {
   const locale = toLocale(params.lang)
   const dict = await getDictionary(locale)
-  return pageMetadata({ locale, path: '/terms', title: dict.meta.terms.title, description: dict.meta.terms.description })
+  return pageMetadata({ locale, path: '/terms', title: dict.meta.terms.title, description: dict.meta.terms.description, noindex: true })
 }
 
 export default async function TermsPage({ params }: { params: { lang: string } }) {

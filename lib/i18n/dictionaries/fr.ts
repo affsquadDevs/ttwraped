@@ -344,19 +344,19 @@ export const dictionary: Dictionary = {
 
   meta: {
     home: {
-      title: 'TikTok Wrapped — Stats TikTok gratuites & récap',
+      title: 'Votre TikTok Wrapped 2026 — temps de visionnage, créateurs et classement',
       description:
-        "Découvrez votre TikTok Wrapped : temps de visionnage, top recherches, créateurs favoris et un classement de personnalité ludique, généré à partir de l'export de vos données TikTok. Gratuit, privé, sans connexion — votre fichier ne quitte jamais votre navigateur. Outil non officiel.",
+        'Découvrez votre année sur TikTok : temps de visionnage, top recherches, créateurs favoris et un classement de personnalité ludique, à partir de votre propre export de données. Gratuit, privé et non officiel (sans affiliation avec TikTok).',
     },
     analyze: {
-      title: "TikTok Wrapped — Analysez l'export de vos données TikTok et obtenez vos statistiques",
+      title: "Analysez votre export de données TikTok — vos stats et classement 2026",
       description:
-        "Téléversez l'export officiel de vos données TikTok (ZIP ou JSON) et découvrez instantanément votre temps de visionnage, vos top recherches, vos créateurs favoris, vos heures de pointe et un classement de personnalité. Traité en privé dans votre navigateur — rien n'est envoyé à un serveur.",
+        "Téléversez votre export de données TikTok (ZIP ou JSON) et découvrez instantanément votre temps de visionnage, vos créateurs favoris, vos heures de pointe et votre classement de personnalité. Traité en privé dans votre navigateur — rien n'est envoyé à un serveur.",
     },
     example: {
-      title: 'TikTok Wrapped — Exemple complet (aucun téléversement requis)',
+      title: 'Exemple de TikTok Wrapped — aperçu complet 2026 (sans téléversement)',
       description:
-        "Découvrez exactement ce que TikTok Wrapped produit à partir d'un export de données TikTok : un exemple complet avec temps de visionnage, classement de personnalité, top recherches, heures de pointe, engagement et statistiques sur les appareils. Données fictives — aucun téléversement requis.",
+        "Découvrez exactement ce que révèle TikTok Wrapped : un exemple complet avec temps de visionnage, classement de personnalité, top recherches, heures de pointe et statistiques d'engagement. Données fictives — aucun téléversement requis.",
     },
     about: {
       title: 'À propos de nous - TikTok Wrapped',

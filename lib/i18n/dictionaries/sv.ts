@@ -344,19 +344,19 @@ export const dictionary: Dictionary = {
 
   meta: {
     home: {
-      title: 'TikTok Wrapped — Gratis TikTok-statistik & sammanfattning',
+      title: 'Din TikTok Wrapped 2026 — tittartid, favoritkreatörer och rankning',
       description:
-        'Se din TikTok Wrapped: tittartid, toppsökningar, favoritkreatörer och en rolig personlighetsrankning, skapad utifrån din exporterade TikTok-data. Gratis, privat, ingen inloggning — din fil lämnar aldrig din webbläsare. Inofficiellt verktyg.',
+        'Upptäck ditt år på TikTok: tittartid, toppsökningar, favoritkreatörer och en rolig personlighetsrankning — från din egen exporterade data. Gratis, privat och inofficiellt (inte anslutet till TikTok).',
     },
     analyze: {
-      title: 'Analysera din exporterade TikTok-data — Ladda upp och få din statistik',
+      title: 'Analysera din exporterade TikTok-data — din statistik och rankning 2026',
       description:
-        'Ladda upp din officiella exporterade TikTok-data (ZIP eller JSON) och se direkt din tittartid, dina toppsökningar, dina favoritkreatörer, dina mest aktiva timmar och en personlighetsrankning. Bearbetas privat i din webbläsare — inget laddas upp till en server.',
+        'Ladda upp din exporterade TikTok-data (ZIP eller JSON) och se direkt din tittartid, dina favoritkreatörer, dina mest aktiva timmar och din personlighetsrankning. Bearbetas privat i din webbläsare — inget laddas upp till en server.',
     },
     example: {
-      title: 'Exempel på TikTok Wrapped — Se ett komplett exempel (ingen uppladdning krävs)',
+      title: 'Exempel på TikTok Wrapped — komplett exempel 2026 (ingen uppladdning)',
       description:
-        'Se exakt vad TikTok Wrapped skapar från en exporterad TikTok-data: ett komplett exempel med tittartid, personlighetsrankning, toppsökningar, mest aktiva timmar, engagemang och enhetsstatistik. Exempeldata — ingen uppladdning krävs.',
+        'Se exakt vad TikTok Wrapped avslöjar: ett komplett exempel med tittartid, personlighetsrankning, toppsökningar, mest aktiva timmar och engagemangsstatistik. Exempeldata — ingen uppladdning krävs.',
     },
     about: {
       title: 'Om oss - TikTok Wrapped',

@@ -344,19 +344,19 @@ export const dictionary: Dictionary = {
 
   meta: {
     home: {
-      title: 'TikTok Wrapped — Estadísticas y resumen gratis',
+      title: 'Tu TikTok Wrapped 2026 — tiempo de visualización, creadores y rango',
       description:
-        'Descubre tu TikTok Wrapped: tiempo de visualización, búsquedas principales, creadores favoritos y un divertido rango de personalidad, generado desde la exportación de tus datos de TikTok. Gratis, privado y sin registro: tu archivo nunca sale de tu navegador. Herramienta no oficial.',
+        'Descubre tu año en TikTok: tiempo de visualización, búsquedas principales, creadores favoritos y un divertido rango de personalidad, a partir de tu propia exportación de datos. Gratis, privado y no oficial (sin afiliación con TikTok).',
     },
     analyze: {
-      title: 'Analiza la exportación de tus datos de TikTok — Sube y obtén tus estadísticas',
+      title: 'Analiza tu exportación de datos de TikTok — estadísticas y rango 2026',
       description:
-        'Sube la exportación oficial de tus datos de TikTok (ZIP o JSON) y consulta al instante tu tiempo de visualización, tus búsquedas principales, tus creadores favoritos, tus horas pico y un rango de personalidad. Se procesa de forma privada en tu navegador: no se sube nada a ningún servidor.',
+        'Sube tu exportación de datos de TikTok (ZIP o JSON) y consulta al instante tu tiempo de visualización, tus creadores favoritos, tus horas pico y tu rango de personalidad. Se procesa de forma privada en tu navegador: no se sube nada a ningún servidor.',
     },
     example: {
-      title: 'Ejemplo de TikTok Wrapped — Mira una muestra completa (sin subir nada)',
+      title: 'Ejemplo de TikTok Wrapped — muestra completa 2026 (sin subir nada)',
       description:
-        'Mira exactamente lo que produce TikTok Wrapped a partir de una exportación de datos de TikTok: un ejemplo completo con tiempo de visualización, rango de personalidad, búsquedas principales, horas pico, interacción y estadísticas de dispositivos. Datos de muestra, sin necesidad de subir nada.',
+        'Mira exactamente lo que revela TikTok Wrapped: un ejemplo completo con tiempo de visualización, rango de personalidad, búsquedas principales, horas pico y estadísticas de interacción. Datos de muestra, sin subir nada.',
     },
     about: {
       title: 'Acerca de nosotros - TikTok Wrapped',

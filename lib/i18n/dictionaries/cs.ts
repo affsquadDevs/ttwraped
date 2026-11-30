@@ -344,19 +344,19 @@ export const dictionary: Dictionary = {
 
   meta: {
     home: {
-      title: 'TikTok Wrapped — Statistiky a přehled TikToku zdarma',
+      title: 'Vaše TikTok Wrapped 2026 — čas sledování, oblíbení tvůrci a hodnocení',
       description:
-        'Podívejte se na svůj TikTok Wrapped: čas sledování, nejčastější vyhledávání, oblíbené tvůrce a zábavné hodnocení osobnosti, vytvořené z exportu vašich dat z TikToku. Zdarma, soukromé, bez přihlášení — váš soubor nikdy neopustí váš prohlížeč. Neoficiální nástroj.',
+        'Objevte svůj rok na TikToku: čas sledování, nejčastější vyhledávání, oblíbené tvůrce a zábavné hodnocení osobnosti — z vašeho vlastního exportu dat. Zdarma, soukromě a neoficiálně (bez spojení s TikTokem).',
     },
     analyze: {
-      title: 'Analyzujte svůj export dat z TikToku — Nahrajte a získejte statistiky',
+      title: 'Analyzujte svůj export dat z TikToku — statistiky a hodnocení 2026',
       description:
-        'Nahrajte svůj oficiální export dat z TikToku (ZIP nebo JSON) a okamžitě uvidíte svůj čas sledování, nejčastější vyhledávání, oblíbené tvůrce, špičkové hodiny a hodnocení osobnosti. Zpracováno soukromě ve vašem prohlížeči — nic se nenahrává na server.',
+        'Nahrajte svůj export dat z TikToku (ZIP nebo JSON) a okamžitě uvidíte čas sledování, oblíbené tvůrce, špičkové hodiny a hodnocení osobnosti. Zpracováno soukromě ve vašem prohlížeči — nic se nenahrává na server.',
     },
     example: {
-      title: 'Ukázkové TikTok Wrapped — Prohlédněte si kompletní příklad (bez nahrávání)',
+      title: 'Ukázkové TikTok Wrapped — kompletní příklad 2026 (bez nahrávání)',
       description:
-        'Podívejte se přesně, co TikTok Wrapped vytvoří z exportu dat z TikToku: kompletní příklad s časem sledování, hodnocením osobnosti, nejčastějším vyhledáváním, špičkovými hodinami, zapojením a statistikami zařízení. Ukázková data — bez nutnosti nahrávat.',
+        'Podívejte se přesně, co TikTok Wrapped odhalí: kompletní příklad s časem sledování, hodnocením osobnosti, nejčastějším vyhledáváním, špičkovými hodinami a statistikami zapojení. Ukázková data — bez nahrávání.',
     },
     about: {
       title: 'O nás - TikTok Wrapped',

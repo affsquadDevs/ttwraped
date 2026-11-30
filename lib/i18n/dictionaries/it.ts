@@ -344,19 +344,19 @@ export const dictionary: Dictionary = {
 
   meta: {
     home: {
-      title: 'TikTok Wrapped — Statistiche e recap TikTok gratis',
+      title: 'Il tuo TikTok Wrapped 2026 — tempo di visione, creator preferiti e classifica',
       description:
-        "Scopri il tuo TikTok Wrapped: tempo di visione, ricerche principali, creator preferiti e una divertente classifica della personalità, generato dall'esportazione dei tuoi dati TikTok. Gratis, privato, senza login — il tuo file non lascia mai il browser. Strumento non ufficiale.",
+        'Scopri il tuo anno su TikTok: tempo di visione, ricerche principali, creator preferiti e una divertente classifica della personalità, a partire dalla tua esportazione di dati. Gratis, privato e non ufficiale (senza affiliazione con TikTok).',
     },
     analyze: {
-      title: 'Analizza l\'esportazione dei tuoi dati TikTok — Carica e ottieni le tue statistiche',
+      title: 'Analizza l\'esportazione dei tuoi dati TikTok — statistiche e classifica 2026',
       description:
-        'Carica l\'esportazione ufficiale dei tuoi dati TikTok (ZIP o JSON) e visualizza immediatamente il tuo tempo di visione, le ricerche principali, i creator preferiti, le ore di punta e una classifica della personalità. Elaborato in modo privato nel tuo browser — nulla viene caricato su un server.',
+        'Carica l\'esportazione dei tuoi dati TikTok (ZIP o JSON) e visualizza subito il tuo tempo di visione, i creator preferiti, le ore di punta e la classifica della personalità. Elaborato in modo privato nel tuo browser — nulla viene caricato su un server.',
     },
     example: {
-      title: 'Esempio di TikTok Wrapped — Guarda un esempio completo (nessun caricamento richiesto)',
+      title: 'Esempio di TikTok Wrapped — campione completo 2026 (nessun caricamento)',
       description:
-        'Guarda esattamente cosa produce TikTok Wrapped da un\'esportazione di dati TikTok: un esempio completo con tempo di visione, classifica della personalità, ricerche principali, ore di punta, coinvolgimento e statistiche sui dispositivi. Dati di esempio — nessun caricamento richiesto.',
+        'Guarda esattamente cosa rivela TikTok Wrapped: un esempio completo con tempo di visione, classifica della personalità, ricerche principali, ore di punta e statistiche di coinvolgimento. Dati di esempio — nessun caricamento richiesto.',
     },
     about: {
       title: 'Chi siamo - TikTok Wrapped',

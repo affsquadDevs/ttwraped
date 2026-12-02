@@ -27,7 +27,8 @@ interface ConsentDict {
 /**
  * Cookie-consent banner wired to Google Consent Mode v2. The default consent
  * (all denied) is set in <head> before any tag loads (app/layout.tsx). GTM +
- * AdSense are injected only after consent is granted.
+ * AdSense are injected only after consent is granted. AdSense also requires
+ * the approved origin baked into the Vercel production build.
  */
 export default function ConsentManager({
   locale,
@@ -91,12 +92,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','${GTM_ID}');`}
           </Script>
-          <Script
-            id="adsbygoogle-init"
-            strategy="afterInteractive"
-            crossOrigin="anonymous"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          />
+          {process.env.TTWRAPPER_ADSENSE_ORIGIN &&
+            window.location.origin === process.env.TTWRAPPER_ADSENSE_ORIGIN && (
+              <Script
+                id="adsbygoogle-init"
+                strategy="afterInteractive"
+                crossOrigin="anonymous"
+                src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+              />
+            )}
         </>
       )}
 

@@ -1,3 +1,5 @@
+const { PHASE_PRODUCTION_BUILD } = require('next/constants')
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -30,4 +32,16 @@ const nextConfig = {
   },
 }
 
-module.exports = nextConfig
+module.exports = (phase) => ({
+  ...nextConfig,
+  env: {
+    // Inline the deployment decision without making rendering depend on the request host.
+    TTWRAPPER_ADSENSE_ORIGIN:
+      phase === PHASE_PRODUCTION_BUILD &&
+      process.env.VERCEL === '1' &&
+      process.env.VERCEL_ENV === 'production' &&
+      process.env.VERCEL_TARGET_ENV === 'production'
+        ? 'https://ttwrapper.com'
+        : '',
+  },
+})

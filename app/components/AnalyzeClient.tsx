@@ -3,14 +3,9 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import JSZip from 'jszip'
+import { trackWrapStarted, trackWrapCompleted, type WrapFileType } from '@/lib/analytics'
 import { localizedPath, type Locale } from '@/lib/i18n/config'
 import type { Dictionary } from '@/lib/i18n/dictionaries/en'
-
-declare global {
-  interface Window {
-    dataLayer?: any[]
-  }
-}
 
 function SlotNumber({ value, delay = 0 }: { value: number; delay?: number }) {
   const [phase, setPhase] = useState<'waiting' | 'spinning' | 'slowing' | 'done'>('waiting')
@@ -409,15 +404,48 @@ function analyzeTikTokData(data: any): UserData {
   return result
 }
 
+function hasRecapStats(data: UserData): boolean {
+  const hasProfileName = [data.username, data.displayName].some(
+    (name) => typeof name === 'string' && name.trim().length > 0,
+  )
+
+  // These counters are shown even when a recognized export section is empty.
+  const hasVisibleCounter = [
+    data.totalVideosWatched, data.likedVideosCount, data.favoriteVideosCount,
+    data.totalShares, data.totalComments, data.totalChats, data.totalDirectMessages,
+  ].some((count) => count !== undefined)
+
+  return hasProfileName || hasVisibleCounter || Boolean(
+    data.collections?.length || data.favoriteSoundsCount || data.favoriteEffectsCount ||
+    data.favoriteHashtagsCount || data.topSearchTerms?.length || data.recentFollowers?.length ||
+    data.deviceUsage?.length || data.watchedLiveStreams || data.blockedUsersCount,
+  )
+}
+
+interface AnalysisResult {
+  data: UserData
+  fileType: WrapFileType
+}
+
 export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const t = dict.analyze
   const r = t.results
   const [file, setFile] = useState<File | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [userData, setUserData] = useState<UserData | null>(null)
+  const [analysis, setAnalysis] = useState<AnalysisResult | null>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [progress, setProgress] = useState('')
+  const inFlight = useRef(false)
+  const lastRenderedAnalysis = useRef<AnalysisResult | null>(null)
+  const userData = analysis?.data
+
+  useEffect(() => {
+    if (lastRenderedAnalysis.current === analysis) return
+
+    lastRenderedAnalysis.current = analysis
+    if (analysis && hasRecapStats(analysis.data)) trackWrapCompleted(analysis.fileType)
+  }, [analysis])
 
   const selectFile = (f: File) => {
     const isZip = f.type.includes('zip') || f.name.endsWith('.zip')
@@ -433,14 +461,18 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
       setError(t.selectFileError)
       return
     }
+    if (inFlight.current) return
+
+    inFlight.current = true
+    const fileType = file.type.includes('zip') || file.name.endsWith('.zip') ? 'zip' : 'json'
     setLoading(true)
     setError(null)
-    setUserData(null)
+    setAnalysis(null)
     setProgress(t.progress.reading)
     try {
+      trackWrapStarted(fileType)
       let text: string
-      const isZip = file.type.includes('zip') || file.name.endsWith('.zip')
-      if (isZip) {
+      if (fileType === 'zip') {
         setProgress(t.progress.extracting)
         const zip = await new JSZip().loadAsync(file)
         let jsonFile: any = null
@@ -468,15 +500,12 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
       text = text.replace(/,\s*]/g, ']').replace(/,\s*}/g, '}')
       const data = JSON.parse(text)
       setProgress(t.progress.analyzing)
-      setUserData(analyzeTikTokData(data))
+      setAnalysis({ data: analyzeTikTokData(data), fileType })
       setProgress('')
-      if (typeof window !== 'undefined') {
-        window.dataLayer = window.dataLayer || []
-        window.dataLayer.push({ event: 'wrapped_requested', fileType: isZip ? 'zip' : 'json' })
-      }
     } catch (err) {
       setError(err instanceof Error ? err.message : t.genericError)
     } finally {
+      inFlight.current = false
       setLoading(false)
     }
   }
@@ -507,7 +536,7 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
       </div>
 
       {!userData && (
-        <div className="card instruction-card" id="how-to-get-data">
+        <div className="card instruction-card" id="how-to-get-data" tabIndex={-1}>
           <h2 className="section-title">{t.howToTitle}</h2>
           <div className="instruction-notice">
             <div className="notice-icon">⏰</div>
@@ -540,7 +569,7 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
         </div>
       )}
 
-      <div className="card" id="upload-section">
+      <div className="card" id="upload-section" tabIndex={-1}>
         <div
           className={`upload-area ${isDragging ? 'dragover' : ''}`}
           onDrop={(e) => {

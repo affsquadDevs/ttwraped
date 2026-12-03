@@ -156,6 +156,44 @@ body::after {
   margin-right: auto;
 }
 
+.home-mobile-actions {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .home-mobile-actions {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 22rem;
+    margin: 0 auto 1.5rem;
+  }
+
+  .home-mobile-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .home-mobile-action-primary {
+    border-color: #f59e0b;
+    background: #f59e0b;
+    color: #030014;
+  }
+
+  .home-mobile-action:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
 .home-reveal-list {
   list-style: none;
   padding: 0;
@@ -296,6 +334,21 @@ body::after {
     rgba(245, 158, 11, 0.08) 0%,
     rgba(124, 58, 237, 0.08) 100%
   ) !important;
+}
+
+#how-to-get-data,
+#upload-section {
+  scroll-margin-top: 5rem;
+}
+
+@media (max-width: 768px) {
+  /* Anchor scrolling uses the rendered position before card entrance animations finish. */
+  #how-to-get-data,
+  #upload-section {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .instruction-notice {

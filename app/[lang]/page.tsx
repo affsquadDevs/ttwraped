@@ -45,6 +45,15 @@ export default async function Home({ params }: { params: { lang: string } }) {
 
         <p className="hero-tagline">{h.heroTagline}</p>
 
+        <div className="home-mobile-actions">
+          <Link className="home-mobile-action home-mobile-action-primary" href={lp('/analyze-wrapped#upload-section')}>
+            {h.analyzeFileAction}
+          </Link>
+          <Link className="home-mobile-action" href={lp('/analyze-wrapped#how-to-get-data')}>
+            {h.getDataAction}
+          </Link>
+        </div>
+
         <p className="hero-disclaimer">{dict.disclaimer.underH1}</p>
 
         <p className="hero-platform-tagline">{h.heroPlatformTagline}</p>

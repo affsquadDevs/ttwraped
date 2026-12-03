@@ -3,19 +3,13 @@
 import { useEffect, useState } from 'react'
 import Script from 'next/script'
 import RichText from './RichText'
+import { CONSENT_STORAGE_KEY } from '@/lib/analytics'
 import type { Locale } from '@/lib/i18n/config'
 
 const GTM_ID = 'GTM-53GDGKBZ'
 const ADSENSE_CLIENT = 'ca-pub-2980943706375055'
-const STORAGE_KEY = 'ttw-cookie-consent'
 
 type Choice = 'granted' | 'denied'
-
-declare global {
-  interface Window {
-    gtag?: (...args: any[]) => void
-  }
-}
 
 interface ConsentDict {
   ariaLabel: string
@@ -44,7 +38,7 @@ export default function ConsentManager({
   useEffect(() => {
     let stored: Choice | null = null
     try {
-      const v = localStorage.getItem(STORAGE_KEY)
+      const v = localStorage.getItem(CONSENT_STORAGE_KEY)
       if (v === 'granted' || v === 'denied') stored = v
     } catch {
       /* ignore */
@@ -72,7 +66,7 @@ export default function ConsentManager({
 
   function decide(value: Choice) {
     try {
-      localStorage.setItem(STORAGE_KEY, value)
+      localStorage.setItem(CONSENT_STORAGE_KEY, value)
     } catch {
       /* ignore */
     }

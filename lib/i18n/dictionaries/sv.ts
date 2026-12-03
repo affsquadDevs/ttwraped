@@ -62,6 +62,8 @@ export const dictionary: Dictionary = {
     trust: ["Gratis", "100% privat", "Ingen inloggning"],
     logoSubtitle: 'Analysera din exporterade TikTok-data',
     heroTagline: 'Ditt år på TikTok, avslöjat 🎬',
+    analyzeFileAction: 'Analysera min fil',
+    getDataAction: 'Hämta mina TikTok-data',
     heroPlatformTagline:
       'En oberoende plattform för att förstå din personliga TikTok-aktivitetsdata.',
     features: ['Få din personlighetsrankning', 'Se detaljerad tittarstatistik'],

@@ -11,6 +11,7 @@ export type Block =
   | { type: 'note'; text: string }
   | { type: 'step'; title: string; items: string[] }
   | { type: 'table'; headers: string[]; rows: string[][] }
+  | { type: 'figure'; src: string; width: number; height: number; alt: string; caption: string }
 
 export interface PostContent {
   title: string

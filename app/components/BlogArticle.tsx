@@ -69,6 +69,20 @@ function renderBlock(block: Block, locale: Locale, i: number) {
           </table>
         </div>
       )
+    case 'figure':
+      return (
+        <figure key={i} className="blog-post-figure">
+          <img
+            src={block.src}
+            width={block.width}
+            height={block.height}
+            alt={block.alt}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>{block.caption}</figcaption>
+        </figure>
+      )
     default:
       return null
   }

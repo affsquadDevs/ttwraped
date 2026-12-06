@@ -3065,6 +3065,24 @@ input[type="file"] {
   font-weight: 600;
 }
 
+.blog-post-figure {
+  margin: 0;
+}
+
+.blog-post-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.blog-post-figure figcaption {
+  margin-top: 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .learn-more-link {
   color: #f59e0b;
   text-decoration: none;

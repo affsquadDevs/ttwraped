@@ -4,6 +4,9 @@ const { PHASE_PRODUCTION_BUILD } = require('next/constants')
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    serverComponentsExternalPackages: ['@vercel/blob'],
+  },
   async headers() {
     return [
       {

@@ -2,6 +2,7 @@ import 'server-only'
 
 import { unstable_cache } from 'next/cache'
 import type { Feed, Market, Period, TrendResponse, TrendRow } from './markets'
+import { getOrganicCredentials, organicAccountStorageConfigured } from './organic-account'
 
 const TIKTOK_API = 'https://business-api.tiktok.com/open_api/v1.3/discovery/'
 const TIKTOK_SITE = 'https://www.tiktok.com'
@@ -9,7 +10,13 @@ const TIKTOK_SITE = 'https://www.tiktok.com'
 type Endpoint = 'trending_list/' | 'cml/trending_list/' | 'trending/search/' | 'trending/search/keyword/'
 type Credentials = { token: string; id: string }
 
-function credentialsFor(feed: Feed): Credentials | null {
+class MissingCredentialsError extends Error {}
+
+function usesOrganicStorage(feed: Feed): boolean {
+  return feed !== 'hashtags' && organicAccountStorageConfigured()
+}
+
+function environmentCredentials(feed: Feed): Credentials | null {
   const token = feed === 'hashtags'
     ? process.env.TIKTOK_ADVERTISER_ACCESS_TOKEN
     : process.env.TIKTOK_ACCOUNT_ACCESS_TOKEN
@@ -126,8 +133,8 @@ function ready(rows: TrendRow[], seed?: string): Extract<TrendResponse, { status
 const cachedTrends = unstable_cache(
   async (feed: Feed, country: Market, period: Period) => {
     // Credentials never become cache key arguments or part of the cached response.
-    const credentials = credentialsFor(feed)
-    if (!credentials) throw new Error('TikTok Discovery credentials missing')
+    const credentials = usesOrganicStorage(feed) ? await getOrganicCredentials() : environmentCredentials(feed)
+    if (!credentials) throw new MissingCredentialsError('TikTok Discovery credentials missing')
     const { token, id } = credentials
 
     if (feed === 'hashtags') {
@@ -166,10 +173,16 @@ const cachedTrends = unstable_cache(
 )
 
 export async function getTrends(feed: Feed, country: Market, period: Period): Promise<TrendResponse> {
-  if (!credentialsFor(feed)) return { status: 'unavailable' }
+  if (!usesOrganicStorage(feed) && !environmentCredentials(feed)) return { status: 'unavailable' }
 
-  // Organic keyword endpoints lack country and period filters.
-  return feed === 'topics' || feed === 'ideas'
-    ? cachedTrends(feed, 'US', '7DAY')
-    : cachedTrends(feed, country, period)
+  try {
+    // Organic keyword endpoints lack country and period filters.
+    return await (feed === 'topics' || feed === 'ideas'
+      ? cachedTrends(feed, 'US', '7DAY')
+      : cachedTrends(feed, country, period))
+  } catch (error) {
+    // A missing grant can be provisioned during this deployment. Do not cache it.
+    if (error instanceof MissingCredentialsError) return { status: 'unavailable' }
+    throw error
+  }
 }

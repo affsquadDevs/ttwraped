@@ -71,6 +71,7 @@ export function stripLocalePrefix(pathname: string): string {
 
 /** Build a path for a locale: English has no prefix, others are prefixed. */
 export function localizedPath(path: string, locale: Locale): string {
+  if (path === '/trends') return path
   const clean = path === '/' ? '' : path
   return locale === defaultLocale ? clean || '/' : `/${locale}${clean || ''}` || `/${locale}`
 }

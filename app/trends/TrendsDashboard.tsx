@@ -40,7 +40,7 @@ const feedInfo: Record<Feed, {
     name: 'Content ideas',
     icon: '✧',
     heading: 'Content ideas from search',
-    description: 'Explore related searches suggested by TikTok. Use the Content gap filter in Creator Search Insights to find topics with fewer videos.',
+    description: 'Explore related searches suggested by TikTok.',
     source: 'https://www.tiktok.com/csi',
     sourceLabel: 'TikTok Creator Search Insights',
   },
@@ -215,10 +215,24 @@ export default function TrendsDashboard({
                 )}
               </div>
               {result.seed && <p className={styles.seed}>Suggestions related to <strong>{result.seed}</strong></p>}
+              {feed === 'ideas' && rows.length > 0 && (
+                <p className={styles.seed}>
+                  To find topics with fewer videos, use the Content gap filter in{' '}
+                  <a className={styles.sourceLink} href={info.source} target="_blank" rel="noopener noreferrer">
+                    {info.sourceLabel} <span aria-hidden="true">↗</span>
+                  </a>.
+                </p>
+              )}
               {rows.length === 0 ? (
                 <div className={styles.empty}>
                   <strong>{filter ? 'No matching results' : 'TikTok returned no results for this feed'}</strong>
-                  {filter && <button className={styles.action} type="button" onClick={() => setFilter('')}>Clear filter</button>}
+                  {filter ? (
+                    <button className={styles.action} type="button" onClick={() => setFilter('')}>Clear filter</button>
+                  ) : (
+                    <a className={styles.action} href={info.source} target="_blank" rel="noopener noreferrer">
+                      Open {info.sourceLabel} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
                 </div>
               ) : (
                 <>

@@ -52,6 +52,8 @@ async function requestList(
       if (isRecord(body) && body.code === 0 && isRecord(body.data)) {
         const list = body.data[field]
         if (Array.isArray(list)) return list
+        // TikTok can return an empty data object when no search topics are available.
+        if (endpoint === 'trending/search/' && Object.keys(body.data).length === 0) return []
       }
     }
   } catch {
@@ -159,10 +161,9 @@ const cachedTrends = unstable_cache(
     const params = { business_id: id, is_personalized: 'false' }
     const list = await requestList('trending/search/', token, params, 'search_keywords')
     const topics = normalizeRows(list, 20, keywordRow)
-    if (feed === 'topics' || topics.length === 0) return ready(topics)
+    if (feed === 'topics') return ready(topics)
 
-    // Only TikTok's own trending keyword is sent back as a recommendation seed.
-    const seed = topics[0].title
+    const seed = topics[0]?.title ?? 'travel'
     const suggestions = await requestList(
       'trending/search/keyword/', token, { ...params, query: seed }, 'search_keywords',
     )

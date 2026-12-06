@@ -154,6 +154,7 @@ async function refreshAccount(
 
   if (response.status === 429) return { kind: 'rate-limited' }
   const body: unknown = response.ok ? await response.json() : null
+  if (isRecord(body) && body.code === 40100) return { kind: 'rate-limited' }
   if (!isRecord(body) || body.code !== 0 || !isRecord(body.data)) {
     throw new Error('TikTok organic token renewal rejected')
   }
@@ -216,7 +217,7 @@ export async function getOrganicCredentials(): Promise<Credentials | null> {
     // A stranded refreshing lease is an indeterminate exchange even after its
     // deadline: TikTok may already have consumed the old token. Keep serving the
     // last valid access token and require an operator to reauthorize rather than
-    // replay a possibly rotated refresh token. Only a clear HTTP 429 allows retry.
+    // replay a possibly rotated refresh token. A clear rate-limit rejection allows retry.
     if (state.expiresAt > now + REFRESH_BEFORE_MS || !clientId || !clientSecret
       || state.refreshExpiresAt <= now + EXPIRY_SKEW_MS
       || state.lease?.phase === 'refreshing' || (state.lease && state.lease.until > now)) {

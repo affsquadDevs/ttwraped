@@ -1,3 +1,4 @@
+export const ADSENSE_CLIENT = 'ca-pub-2980943706375055'
 export const CONSENT_STORAGE_KEY = 'ttw-cookie-consent'
 
 // The Google tag for this GA4 property is loaded by the site's GTM container.

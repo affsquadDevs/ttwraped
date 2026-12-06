@@ -5,6 +5,7 @@ export const dictionary: Dictionary = {
     home: 'Strona główna',
     analyze: 'Analizuj',
     example: 'Przykład',
+    trends: 'Trendy',
     about: 'O nas',
     blog: 'Blog',
     contact: 'Kontakt',

@@ -20,6 +20,7 @@ export function middleware(request: NextRequest) {
   if (
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api') ||
+    pathname === '/trends' ||
     SPECIAL.some((s) => pathname === s || pathname.startsWith(`${s}/`)) ||
     PUBLIC_FILE.test(pathname)
   ) {

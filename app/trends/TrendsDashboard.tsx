@@ -1,0 +1,276 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { feeds, markets, periods, type Feed, type Market, type Period, type TrendResponse } from '@/lib/trends/markets'
+import styles from './trends.module.css'
+
+const feedInfo: Record<Feed, {
+  name: string
+  icon: string
+  heading: string
+  description: string
+  source: string
+  sourceLabel: string
+}> = {
+  hashtags: {
+    name: 'Hashtags',
+    icon: '#',
+    heading: 'Trending hashtags',
+    description: 'Explore the hashtags TikTok ranks highest for this market and time period.',
+    source: 'https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en',
+    sourceLabel: 'TikTok Creative Center',
+  },
+  music: {
+    name: 'Music',
+    icon: '♫',
+    heading: 'Trending music',
+    description: 'Discover popular tracks from TikTok’s Commercial Music Library.',
+    source: 'https://ads.tiktok.com/business/creativecenter/inspiration/popular/music/pc/en',
+    sourceLabel: 'TikTok’s live music charts',
+  },
+  topics: {
+    name: 'Search topics',
+    icon: '⌕',
+    heading: 'Trending search topics',
+    description: 'See the searches TikTok is surfacing right now. TikTok supplies one list for this feed.',
+    source: 'https://www.tiktok.com/csi',
+    sourceLabel: 'TikTok Creator Search Insights',
+  },
+  ideas: {
+    name: 'Content ideas',
+    icon: '✧',
+    heading: 'Content ideas from search',
+    description: 'Explore related searches suggested by TikTok. Use the Content gap filter in Creator Search Insights to find topics with fewer videos.',
+    source: 'https://www.tiktok.com/csi',
+    sourceLabel: 'TikTok Creator Search Insights',
+  },
+}
+
+const MAX_INITIAL_ROWS = 20
+const marketEntries = Object.entries(markets) as [Market, string][]
+const periodEntries = Object.entries(periods) as [Period, string][]
+const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
+
+type Loaded = { key: string; data: TrendResponse }
+
+export default function TrendsDashboard({
+  initialMarket,
+  initialFeed,
+  initialPeriod,
+}: {
+  initialMarket: Market
+  initialFeed: Feed
+  initialPeriod: Period
+}) {
+  const [market, setMarket] = useState(initialMarket)
+  const [feed, setFeed] = useState(initialFeed)
+  const [period, setPeriod] = useState(initialPeriod)
+  const [filter, setFilter] = useState('')
+  const [visibleCount, setVisibleCount] = useState(MAX_INITIAL_ROWS)
+  const [loaded, setLoaded] = useState<Loaded | null>(null)
+  const [retry, setRetry] = useState(0)
+  const isRegional = feed === 'hashtags' || feed === 'music'
+  const info = feedInfo[feed]
+  const request = new URLSearchParams({ feed, country: isRegional ? market : 'US', period: isRegional ? period : '7DAY' })
+  const requestUrl = '/api/trends?' + request.toString()
+  const key = requestUrl + '|' + retry
+  const result = loaded?.key === key ? loaded.data : null
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function getTrends() {
+      try {
+        const response = await fetch(requestUrl, { signal: controller.signal })
+        const data: TrendResponse = response.ok ? await response.json() : { status: 'error' }
+        if (!controller.signal.aborted) setLoaded({ key, data })
+      } catch {
+        if (!controller.signal.aborted) setLoaded({ key, data: { status: 'error' } })
+      }
+    }
+
+    void getTrends()
+    return () => controller.abort()
+  }, [key, requestUrl])
+
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    const choices = { feed, country: market, period }
+    const defaults = { feed: 'hashtags', country: 'US', period: '7DAY' }
+    for (const setting of Object.keys(choices) as (keyof typeof choices)[]) {
+      if (choices[setting] === defaults[setting]) url.searchParams.delete(setting)
+      else url.searchParams.set(setting, choices[setting])
+    }
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url.href)
+  }, [feed, market, period])
+
+  function changeFeed(value: Feed) {
+    setFeed(value)
+    setFilter('')
+    setVisibleCount(MAX_INITIAL_ROWS)
+  }
+
+  const search = filter.trim().replace(/^#/, '').toLocaleLowerCase('en')
+  const rows = result?.status === 'ready'
+    ? result.rows.filter((row) => [row.title, row.subtitle].some((value) => value?.toLocaleLowerCase('en').includes(search)))
+    : []
+  const visibleRows = rows.slice(0, visibleCount)
+
+  return (
+    <section className={styles.workspace} id="trends-workspace" aria-labelledby="trends-feed-heading">
+      <nav className={styles.feedNav} aria-label="Trend type">
+        {feeds.map((item) => (
+          <button key={item} type="button" className={styles.feedButton} aria-pressed={feed === item}
+            aria-controls="trends-feed" onClick={() => changeFeed(item)}>
+            <span className={styles.feedIcon} aria-hidden="true">{feedInfo[item].icon}</span>
+            {feedInfo[item].name}
+          </button>
+        ))}
+      </nav>
+
+      <div id="trends-feed" className={styles.feed}>
+        <div className={styles.feedHeader}>
+          <div>
+            <h2 id="trends-feed-heading">{info.heading}</h2>
+            <p>{info.description}</p>
+          </div>
+          {isRegional && (
+            <div className={styles.filters}>
+              <label>
+                <span>Country</span>
+                <select value={market} onChange={(event) => {
+                  setMarket(event.target.value as Market)
+                  setVisibleCount(MAX_INITIAL_ROWS)
+                }}>
+                  {marketEntries.map(([id, name]) => <option value={id} key={id}>{name}</option>)}
+                </select>
+              </label>
+              <label>
+                <span>Time period</span>
+                <select value={period} onChange={(event) => {
+                  setPeriod(event.target.value as Period)
+                  setVisibleCount(MAX_INITIAL_ROWS)
+                }}>
+                  {periodEntries.map(([id, name]) => <option value={id} key={id}>{name}</option>)}
+                </select>
+              </label>
+            </div>
+          )}
+        </div>
+
+        <div aria-busy={!result}>
+          {!result && (
+            <>
+              <p className={styles.statusLine} role="status">Loading {info.name.toLowerCase()}…</p>
+              <div className={styles.skeleton} aria-hidden="true">
+                <div /><div /><div /><div /><div />
+              </div>
+            </>
+          )}
+
+          {result?.status === 'unavailable' && (
+            <div className={styles.empty}>
+              <strong>{feed === 'ideas' ? 'Find content gaps on TikTok' : 'Explore this feed on TikTok'}</strong>
+              <p>{feed === 'ideas'
+                ? 'Open Creator Search Insights and choose Content gap to find searches with fewer videos.'
+                : 'The in-tool feed is unavailable. You can browse the latest data directly on TikTok.'}</p>
+              <a className={styles.action} href={info.source} target="_blank" rel="noopener noreferrer">
+                Open {info.sourceLabel} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
+
+          {result?.status === 'error' && (
+            <div className={styles.empty}>
+              <strong>We couldn’t load the latest data</strong>
+              <p>Try again or visit TikTok for this feed.</p>
+              <div className={styles.emptyActions}>
+                <button className={styles.action} type="button" onClick={() => setRetry((value) => value + 1)}>Try again</button>
+                <a className={styles.sourceLink} href={info.source} target="_blank" rel="noopener noreferrer">
+                  {info.sourceLabel} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          )}
+
+          {result?.status === 'ready' && (
+            <>
+              <div className={styles.listTools}>
+                <div className={styles.resultMeta} role="status">
+                  <span className={styles.liveDot} aria-hidden="true" />
+                  <span>{isRegional ? markets[market] : 'TikTok Search'}</span>
+                  <span className={styles.metaDivider} aria-hidden="true">·</span>
+                  <span>{rows.length} {rows.length === 1 ? 'result' : 'results'}</span>
+                </div>
+                {result.rows.length > 0 && (
+                  <label className={styles.search}>
+                    <span className={styles.srOnly}>Filter {info.name.toLowerCase()}</span>
+                    <span className={styles.searchIcon} aria-hidden="true">⌕</span>
+                    <input type="search" value={filter} placeholder={'Filter ' + info.name.toLowerCase()}
+                      onChange={(event) => {
+                        setFilter(event.target.value)
+                        setVisibleCount(MAX_INITIAL_ROWS)
+                      }} />
+                  </label>
+                )}
+              </div>
+              {result.seed && <p className={styles.seed}>Suggestions related to <strong>{result.seed}</strong></p>}
+              {rows.length === 0 ? (
+                <div className={styles.empty}>
+                  <strong>{filter ? 'No matching results' : 'TikTok returned no results for this feed'}</strong>
+                  {filter && <button className={styles.action} type="button" onClick={() => setFilter('')}>Clear filter</button>}
+                </div>
+              ) : (
+                <>
+                  <ul className={styles.rows + (feed === 'hashtags' ? ' ' + styles.hashtagRows : '')}
+                    aria-label={info.heading}>
+                    {feed === 'hashtags' && (
+                      <li aria-hidden="true" className={styles.columns}>
+                        <span>Rank</span><span>Hashtag</span><span>Views</span><span>Posts</span><span />
+                      </li>
+                    )}
+                    {visibleRows.map((row) => (
+                      <li key={row.id}>
+                        <a className={styles.row} href={row.href} target="_blank" rel="noopener noreferrer">
+                          <span className={styles.rank}><span className={styles.srOnly}>Rank </span>{row.rank}</span>
+                          <span className={styles.rowTitle}>
+                            <strong>{feed === 'hashtags' ? '#' : ''}{row.title}</strong>
+                            {row.subtitle && <span>{row.subtitle}</span>}
+                          </span>
+                          {feed === 'hashtags' && (
+                            <>
+                              <span className={styles.metric}>
+                                <span className={styles.metricName}>Views</span> {row.views === undefined ? '—' : compact.format(row.views)}
+                              </span>
+                              <span className={styles.metric}>
+                                <span className={styles.metricName}>Posts</span> {row.posts === undefined ? '—' : compact.format(row.posts)}
+                              </span>
+                            </>
+                          )}
+                          <span className={styles.rowArrow} aria-hidden="true">↗</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  {visibleCount < rows.length && (
+                    <div className={styles.showMore}>
+                      <button className={styles.action} type="button"
+                        onClick={() => setVisibleCount((value) => value + MAX_INITIAL_ROWS)}>
+                        Show {Math.min(MAX_INITIAL_ROWS, rows.length - visibleCount)} more
+                      </button>
+                    </div>
+                  )}
+                </>
+              )}
+              <p className={styles.updated}>Source: TikTok Discovery API · Updated{' '}
+                <time dateTime={result.updatedAt}>
+                  {new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(result.updatedAt))}
+                </time>
+              </p>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -7,6 +7,7 @@ export const dictionary = {
     home: 'Home',
     analyze: 'Analyze',
     example: 'Example',
+    trends: 'Trends',
     about: 'About',
     blog: 'Blog',
     contact: 'Contact',

@@ -1,0 +1,56 @@
+.install {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+  text-align: left;
+}
+
+.button,
+.guide summary {
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.button {
+  border-color: #fbbf24;
+  background: #fbbf24;
+  color: #0f0a1e;
+}
+
+.guide summary {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.button:focus-visible,
+.guide summary:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.guide {
+  max-width: 32rem;
+}
+
+.guide[open] {
+  flex-basis: 100%;
+}
+
+.guide ul {
+  padding-left: 1.25rem;
+  margin: 0.75rem 0 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.guide li + li {
+  margin-top: 0.65rem;
+}

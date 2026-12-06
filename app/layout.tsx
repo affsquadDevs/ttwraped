@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   authors: [{ name: 'TikTok Wrapped' }],
   creator: 'TikTok Wrapped',
   publisher: 'TikTok Wrapped',
+  applicationName: 'TikTok Wrapped',
+  appleWebApp: { capable: true, title: 'TikTok Wrapped', statusBarStyle: 'black-translucent' },
   robots: {
     index: true,
     follow: true,
@@ -77,10 +79,6 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
-        <meta name="application-name" content="TikTok Wrapped" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="TikTok Wrapped" />
         <meta name="format-detection" content="telephone=no" />
         <meta name="mobile-web-app-capable" content="yes" />
 

@@ -3,11 +3,10 @@
 import { useEffect, useState } from 'react'
 import Script from 'next/script'
 import RichText from './RichText'
-import { CONSENT_STORAGE_KEY } from '@/lib/analytics'
+import { ADSENSE_CLIENT, CONSENT_STORAGE_KEY } from '@/lib/analytics'
 import type { Locale } from '@/lib/i18n/config'
 
 const GTM_ID = 'GTM-53GDGKBZ'
-const ADSENSE_CLIENT = 'ca-pub-2980943706375055'
 
 type Choice = 'granted' | 'denied'
 
@@ -27,9 +26,11 @@ interface ConsentDict {
 export default function ConsentManager({
   locale,
   dict,
+  enableAds = true,
 }: {
   locale: Locale
   dict: ConsentDict
+  enableAds?: boolean
 }) {
   const [choice, setChoice] = useState<Choice | null>(null)
   const [open, setOpen] = useState(false)
@@ -73,6 +74,7 @@ export default function ConsentManager({
     applyConsent(value)
     setChoice(value)
     setOpen(false)
+    window.dispatchEvent(new Event('ttwrapper-consent-change'))
   }
 
   return (
@@ -86,7 +88,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','${GTM_ID}');`}
           </Script>
-          {process.env.TTWRAPPER_ADSENSE_ORIGIN &&
+          {enableAds && process.env.TTWRAPPER_ADSENSE_ORIGIN &&
             window.location.origin === process.env.TTWRAPPER_ADSENSE_ORIGIN && (
               <Script
                 id="adsbygoogle-init"

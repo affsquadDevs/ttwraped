@@ -1,0 +1,17 @@
+{
+  "id": "/trends",
+  "name": "TTWrapper Trends",
+  "short_name": "TT Trends",
+  "description": "Follow TikTok hashtag trends by market from your home screen.",
+  "start_url": "/trends",
+  "scope": "/trends",
+  "display": "standalone",
+  "background_color": "#0f0a1e",
+  "theme_color": "#0f0a1e",
+  "lang": "en",
+  "icons": [
+    { "src": "/trends-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/trends-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/trends-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

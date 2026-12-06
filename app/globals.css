@@ -2030,6 +2030,16 @@ input[type="file"] {
   transform: rotate(-45deg) translate(7px, -7px);
 }
 
+@media (min-width: 769px) and (max-width: 1024px) {
+  .header-container {
+    padding-inline: 1rem;
+  }
+
+  .header-nav-list {
+    gap: 0.9rem;
+  }
+}
+
 @media (max-width: 768px) {
   .header-menu-toggle {
     display: flex;

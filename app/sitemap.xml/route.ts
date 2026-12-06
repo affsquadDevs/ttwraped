@@ -22,7 +22,9 @@ function urlEntries(path: string, lastmod: string): string {
 }
 
 export function GET() {
-  const blocks: string[] = []
+  const blocks: string[] = [
+    `  <url>\n    <loc>${localizedUrl('/trends', 'en')}</loc>\n    <lastmod>${BUILD_DATE}</lastmod>\n  </url>`,
+  ]
   for (const path of STATIC_PATHS) blocks.push(urlEntries(path, BUILD_DATE))
   for (const post of posts) blocks.push(urlEntries(`/blog/${post.slug}`, post.date))
 

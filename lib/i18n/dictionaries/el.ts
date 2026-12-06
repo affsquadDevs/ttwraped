@@ -5,6 +5,7 @@ export const dictionary: Dictionary = {
     home: 'Αρχική',
     analyze: 'Ανάλυση',
     example: 'Παράδειγμα',
+    trends: 'Τάσεις',
     about: 'Σχετικά',
     blog: 'Ιστολόγιο',
     contact: 'Επικοινωνία',

@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import JSZip from 'jszip'
+import WrapTrendsPrompt from './WrapTrendsPrompt'
 import { trackWrapStarted, trackWrapCompleted, type WrapFileType } from '@/lib/analytics'
 import { localizedPath, type Locale } from '@/lib/i18n/config'
 import type { Dictionary } from '@/lib/i18n/dictionaries/en'
@@ -438,6 +439,7 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
   const [progress, setProgress] = useState('')
   const inFlight = useRef(false)
   const lastRenderedAnalysis = useRef<AnalysisResult | null>(null)
+  const resultsRef = useRef<HTMLElement>(null)
   const userData = analysis?.data
 
   useEffect(() => {
@@ -637,7 +639,7 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
       )}
 
       {userData && (
-        <>
+        <section ref={resultsRef} aria-label={r.yourStats} tabIndex={-1}>
           {(userData.username || userData.displayName) && (
             <div className="card profile-card">
               <div className="profile-header">
@@ -841,8 +843,10 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
               )}
             </div>
           )}
-        </>
+        </section>
       )}
+
+      {userData && hasRecapStats(userData) && <WrapTrendsPrompt locale={locale} resultsRef={resultsRef} />}
     </div>
   )
 }

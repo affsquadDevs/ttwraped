@@ -2,7 +2,7 @@ import type { PostContent } from '@/lib/blog/types'
 
 export const content: PostContent = {
   title: 'How to Find TikTok Trends by Country with TTWrapper',
-  description: 'Explore TTWrapper’s TikTok Trends tool, compare hashtag and music charts by country and time period, and turn a relevant trend into a video idea.',
+  description: 'Learn how to filter TikTok hashtag charts by country and time period in TTWrapper, then use data from TikTok’s official Discovery API to research a video idea.',
   intro: 'Say you make weeknight cooking videos for a UK audience. A hashtag near the top of the US chart might be fun to watch, but it may have little to do with what your viewers cook. We built [[/trends:TTWrapper’s TikTok Trends tool]] so you can start with the market you care about and open the results on TikTok to see what people are actually making.',
   blocks: [
     { type: 'h2', text: 'What you’ll find in the tool' },

@@ -9,9 +9,9 @@ import TrendsDashboard from './TrendsDashboard'
 import TrendsAd from './TrendsAd'
 import styles from './trends.module.css'
 
-const title = 'TikTok Trends | Explore Live Trends by Country'
+const title = 'TikTok Trends by Country | TTWrapper'
 const description =
-  'See what is trending on TikTok. Explore popular hashtags by country, discover music charts and search topics, and find ideas for your next video.'
+  'Compare trending hashtags by country and time period with data from TikTok’s official Discovery API. Explore music and search ideas when available.'
 
 export const metadata: Metadata = {
   title,

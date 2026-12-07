@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { feeds, markets, periods, type Feed, type Market, type Period, type TrendResponse } from '@/lib/trends/markets'
+import { feeds, markets, periods, type Feed, type Market, type Period, type TrendResponse, type TrendRow } from '@/lib/trends/markets'
 import styles from './trends.module.css'
 
 const feedInfo: Record<Feed, {
@@ -51,6 +51,22 @@ const marketEntries = Object.entries(markets) as [Market, string][]
 const periodEntries = Object.entries(periods) as [Period, string][]
 const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
 
+const sortMetrics = {
+  rank: { label: 'Rank', first: 'asc', asc: 'Best first', desc: 'Bottom first' },
+  views: { label: 'Views', first: 'desc', asc: 'Lowest first', desc: 'Highest first' },
+  posts: { label: 'Posts', first: 'desc', asc: 'Fewest first', desc: 'Most first' },
+  dailyRankChange: { label: 'Daily change', first: 'desc', asc: 'Drops first', desc: 'Gains first' },
+  bestDailyRank: { label: 'Best rank', first: 'asc', asc: 'Best first', desc: 'Bottom first' },
+} as const
+
+type SortMetric = keyof typeof sortMetrics
+type SortOrder = { metric: SortMetric; direction: 'asc' | 'desc' }
+const defaultSort: SortOrder = { metric: 'rank', direction: 'asc' }
+const hashtagMetrics: SortMetric[] = ['rank', 'views', 'posts']
+const musicMetrics: SortMetric[] = ['rank', 'dailyRankChange', 'bestDailyRank']
+const rankMetrics: SortMetric[] = ['rank']
+const sortDirections = ['asc', 'desc'] as const
+
 type Loaded = { key: string; data: TrendResponse }
 type PreviewPlayer = { rowId: string; audio: HTMLAudioElement; playAttempt: number }
 type PreviewState = { rowId: string; status: 'playing' | 'error' }
@@ -81,6 +97,15 @@ function DailyRankChange({ change }: { change: number }) {
   )
 }
 
+function compareRows(a: TrendRow, b: TrendRow, sort: SortOrder) {
+  const first = a[sort.metric]
+  const second = b[sort.metric]
+  if (first === second) return a.rank - b.rank
+  if (first === undefined) return 1
+  if (second === undefined) return -1
+  return sort.direction === 'asc' ? first - second : second - first
+}
+
 export default function TrendsDashboard({
   initialMarket,
   initialFeed,
@@ -97,6 +122,7 @@ export default function TrendsDashboard({
   const [visibleCount, setVisibleCount] = useState(MAX_INITIAL_ROWS)
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   const [retry, setRetry] = useState(0)
+  const [sortByFeed, setSortByFeed] = useState<Partial<Record<Feed, SortOrder>>>({})
   const [preview, setPreview] = useState<PreviewState | null>(null)
   const previewPlayer = useRef<PreviewPlayer | null>(null)
   const isRegional = feed === 'hashtags' || feed === 'music'
@@ -194,14 +220,46 @@ export default function TrendsDashboard({
     })
   }
 
+  const hasMusicRankHistory = feed === 'music' && result?.status === 'ready' &&
+    result.rows.some((row) => row.dailyRankChange !== undefined || row.bestDailyRank !== undefined)
+  const metricOptions = feed === 'hashtags' ? hashtagMetrics : hasMusicRankHistory ? musicMetrics : rankMetrics
+  const selectedSort = sortByFeed[feed] ?? defaultSort
+  const sort = metricOptions.includes(selectedSort.metric) ? selectedSort : defaultSort
   const rows = result?.status === 'ready'
     ? result.rows.filter((row) => [row.title, row.subtitle].some((value) => value?.toLocaleLowerCase('en').includes(search)))
     : []
+  if (isRegional) rows.sort((a, b) => compareRows(a, b, sort))
   const visibleRows = rows.slice(0, visibleCount)
-  const hasMusicRankHistory = feed === 'music' && result?.status === 'ready' &&
-    result.rows.some((row) => row.dailyRankChange !== undefined || row.bestDailyRank !== undefined)
-  const rowListClass = [styles.rows, feed === 'hashtags' && styles.hashtagRows, hasMusicRankHistory && styles.musicRows]
+  const playingOutsideView = preview?.status === 'playing' && !visibleRows.some((row) => row.id === preview.rowId)
+  const rowListClass = [styles.rows, feed === 'hashtags' && styles.hashtagRows, feed === 'music' && styles.musicRows,
+    hasMusicRankHistory && styles.musicRankColumns]
     .filter(Boolean).join(' ')
+
+  useEffect(() => {
+    if (!playingOutsideView || !previewPlayer.current) return
+
+    const { audio } = previewPlayer.current
+    previewPlayer.current = null
+    releaseAudio(audio)
+    setPreview(null)
+  }, [playingOutsideView])
+
+  function setSort(next: SortOrder) {
+    setSortByFeed((current) => ({ ...current, [feed]: next }))
+  }
+
+  function sortHeading(metric: SortMetric) {
+    const active = sort.metric === metric
+    const direction = active ? (sort.direction === 'asc' ? 'desc' : 'asc') : sortMetrics[metric].first
+    return (
+      <button className={styles.sortHeading} type="button" aria-pressed={active}
+        aria-label={`Sort by ${sortMetrics[metric].label.toLowerCase()}`}
+        onClick={() => setSort({ metric, direction })}>
+        {sortMetrics[metric].label}
+        <span aria-hidden="true">{active ? (sort.direction === 'asc' ? '↑' : '↓') : '↕'}</span>
+      </button>
+    )
+  }
 
   return (
     <section className={styles.workspace} id="trends-workspace" aria-labelledby="trends-feed-heading">
@@ -300,6 +358,21 @@ export default function TrendsDashboard({
                       }} />
                   </label>
                 )}
+                {isRegional && rows.length > 0 && (
+                  <label className={styles.mobileSort}>
+                    <span>Sort by</span>
+                    <select value={sort.metric + ':' + sort.direction} onChange={(event) => {
+                      const [metric, direction] = event.target.value.split(':') as [SortMetric, SortOrder['direction']]
+                      setSort({ metric, direction })
+                    }}>
+                      {metricOptions.map((metric) => sortDirections.map((direction) => (
+                        <option key={metric + ':' + direction} value={metric + ':' + direction}>
+                          {sortMetrics[metric].label} · {sortMetrics[metric][direction]}
+                        </option>
+                      )))}
+                    </select>
+                  </label>
+                )}
               </div>
               {result.seed && <p className={styles.seed}>Suggestions related to <strong>{result.seed}</strong></p>}
               {feed === 'ideas' && rows.length > 0 && (
@@ -326,16 +399,23 @@ export default function TrendsDashboard({
                   {hasMusicRankHistory && (
                     <p className={styles.seed}>Daily change uses each track’s latest two consecutive chart dates. Best rank covers up to 30 days.</p>
                   )}
+                  {isRegional && (
+                    <span className={styles.srOnly} role="status">
+                      Sorted by {sortMetrics[sort.metric].label}, {sortMetrics[sort.metric][sort.direction].toLowerCase()}.
+                    </span>
+                  )}
                   <ul className={rowListClass} aria-label={info.heading}>
                     {feed === 'hashtags' && (
-                      <li aria-hidden="true" className={styles.columns}>
-                        <span>Rank</span><span>Hashtag</span><span>Views</span><span>Posts</span><span />
+                      <li className={styles.columns}>
+                        {sortHeading('rank')}<span>Hashtag</span>{sortHeading('views')}{sortHeading('posts')}<span />
                       </li>
                     )}
-                    {hasMusicRankHistory && (
-                      <li aria-hidden="true" className={styles.musicColumns}>
+                    {feed === 'music' && (
+                      <li className={styles.musicColumns}>
                         <div className={styles.columns}>
-                          <span>Rank</span><span>Track</span><span>Daily change</span><span>Best rank</span><span />
+                          {sortHeading('rank')}<span>Track</span>
+                          {hasMusicRankHistory && <>{sortHeading('dailyRankChange')}{sortHeading('bestDailyRank')}</>}
+                          <span />
                         </div>
                       </li>
                     )}
@@ -345,7 +425,7 @@ export default function TrendsDashboard({
                       const playing = rowPreview?.status === 'playing'
 
                       return (
-                        <li key={row.id} className={previewUrl || hasMusicRankHistory ? styles.previewRow : undefined}>
+                        <li key={row.id} className={feed === 'music' ? styles.previewRow : undefined}>
                           <a className={styles.row} href={row.href} target="_blank" rel="noopener noreferrer">
                             <span className={styles.rank}><span className={styles.srOnly}>Rank </span>{row.rank}</span>
                             <span className={styles.rowTitle}>

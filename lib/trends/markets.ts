@@ -69,6 +69,8 @@ export interface TrendRow {
   title: string
   subtitle?: string
   previewUrl?: string
+  dailyRankChange?: number
+  bestDailyRank?: number
   views?: number
   posts?: number
   href: string

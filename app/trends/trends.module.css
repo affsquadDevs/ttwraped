@@ -210,7 +210,7 @@
   padding-inline: 1rem;
 }
 
-.hashtagRows .row, .columns {
+.hashtagRows .row, .musicRows .row, .columns {
   grid-template-columns: 2.45rem minmax(0, 1fr) 5rem 5rem 1rem;
 }
 
@@ -271,6 +271,17 @@
 }
 
 .previewRow .rowTitle > span { overflow-wrap: anywhere; }
+
+.musicColumns,
+.musicRows .previewRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(44px + .65rem);
+}
+
+.musicColumns { background: var(--surface); }
+.musicMetrics { display: contents; }
+.rankGain { color: #81ebbe; }
+.rankLoss { color: #f0a5b4; }
 
 .previewButton {
   display: grid;
@@ -375,7 +386,7 @@
   .filters { width: 100%; }
   .filters select, .search input { font-size: 1rem; }
   .search { width: 100%; }
-  .columns { display: none; }
+  .columns, .musicColumns { display: none; }
   .row { padding-inline: .62rem; gap: .47rem; grid-template-columns: 1.8rem minmax(0, 1fr) .85rem; }
   .hashtagRows .row {
     grid-template-columns: 1.8rem minmax(0, 1fr) auto .85rem;
@@ -385,6 +396,19 @@
   .hashtagRows .rank, .hashtagRows .rowTitle, .hashtagRows .rowArrow { grid-row: 1 / span 2; }
   .hashtagRows .rowArrow { grid-column: 4; }
   .hashtagRows .metric { grid-column: 3; text-align: right; font-size: .7rem; }
+  .musicRows .row {
+    grid-template-columns: 1.8rem minmax(0, 1fr) .85rem;
+    row-gap: .3rem;
+  }
+  .musicRows .rowArrow { grid-column: 3; grid-row: 1; }
+  .musicMetrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .24rem .55rem;
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+  .musicMetrics .metric { font-size: .7rem; white-space: nowrap; }
   .rowTitle strong { font-size: .87rem; }
   .metricName { position: static; clip-path: none; color: #a8a0bd; }
 }

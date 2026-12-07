@@ -6,6 +6,7 @@ import { getOrganicCredentials, organicAccountStorageConfigured } from './organi
 
 const TIKTOK_API = 'https://business-api.tiktok.com/open_api/v1.3/discovery/'
 const TIKTOK_SITE = 'https://www.tiktok.com'
+const DAY_MS = 24 * 60 * 60 * 1000
 
 type Endpoint = 'trending_list/' | 'cml/trending_list/' | 'trending/search/' | 'trending/search/keyword/'
 type Credentials = { token: string; id: string }
@@ -104,6 +105,32 @@ function hashtagRow(value: unknown, index: number): TrendRow | undefined {
   }
 }
 
+function musicRankStats(history: unknown): Pick<TrendRow, 'dailyRankChange' | 'bestDailyRank'> {
+  if (!Array.isArray(history)) return {}
+
+  const ranks = new Map<number, number | undefined>()
+  for (const entry of history) {
+    if (!isRecord(entry) || typeof entry.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(entry.date)) continue
+
+    const day = Date.parse(entry.date + 'T00:00:00Z')
+    if (!Number.isFinite(day) || new Date(day).toISOString().slice(0, 10) !== entry.date) continue
+    ranks.set(day, readCount(entry.rank_position_daily) || undefined)
+  }
+  if (ranks.size === 0) return {}
+
+  const latestDay = Math.max(...Array.from(ranks.keys()))
+  const latestRank = ranks.get(latestDay)
+  const previousRank = ranks.get(latestDay - DAY_MS)
+  const recentRanks = Array.from(ranks).flatMap(([day, rank]) => (
+    rank !== undefined && day > latestDay - 30 * DAY_MS ? [rank] : []
+  ))
+
+  return {
+    dailyRankChange: latestRank !== undefined && previousRank !== undefined ? previousRank - latestRank : undefined,
+    bestDailyRank: recentRanks.length > 0 ? Math.min(...recentRanks) : undefined,
+  }
+}
+
 function musicRow(value: unknown, index: number): TrendRow | undefined {
   if (!isRecord(value)) return undefined
   const id = readText(value.commercial_music_id)
@@ -117,6 +144,7 @@ function musicRow(value: unknown, index: number): TrendRow | undefined {
     subtitle: artist,
     previewUrl: readPreviewUrl(value.preview_url),
     rank: readCount(value.rank_position) || index + 1,
+    ...musicRankStats(value.trending_history),
     href: searchLink(artist ? `${title} ${artist}` : title),
   }
 }
@@ -181,7 +209,7 @@ const cachedTrends = unstable_cache(
     )
     return ready(normalizeRows(suggestions, 20, keywordRow), seed)
   },
-  ['tiktok-discovery-v2'],
+  ['tiktok-discovery-v3'],
   { revalidate: 900 },
 )
 

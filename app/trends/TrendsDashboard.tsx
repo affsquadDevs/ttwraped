@@ -64,6 +64,23 @@ function releaseAudio(audio: HTMLAudioElement) {
   audio.load()
 }
 
+function MissingRank() {
+  return <><span aria-hidden="true">—</span><span className={styles.srOnly}>Unavailable</span></>
+}
+
+function DailyRankChange({ change }: { change: number }) {
+  const movement = Math.abs(change)
+  const symbol = change > 0 ? '↑ ' : change < 0 ? '↓ ' : ''
+  const description = change > 0 ? `Up ${movement}` : change < 0 ? `Down ${movement}` : 'Unchanged'
+
+  return (
+    <span className={change > 0 ? styles.rankGain : change < 0 ? styles.rankLoss : undefined}>
+      <span aria-hidden="true">{symbol}{movement}</span>
+      <span className={styles.srOnly}>{description}</span>
+    </span>
+  )
+}
+
 export default function TrendsDashboard({
   initialMarket,
   initialFeed,
@@ -181,6 +198,10 @@ export default function TrendsDashboard({
     ? result.rows.filter((row) => [row.title, row.subtitle].some((value) => value?.toLocaleLowerCase('en').includes(search)))
     : []
   const visibleRows = rows.slice(0, visibleCount)
+  const hasMusicRankHistory = feed === 'music' && result?.status === 'ready' &&
+    result.rows.some((row) => row.dailyRankChange !== undefined || row.bestDailyRank !== undefined)
+  const rowListClass = [styles.rows, feed === 'hashtags' && styles.hashtagRows, hasMusicRankHistory && styles.musicRows]
+    .filter(Boolean).join(' ')
 
   return (
     <section className={styles.workspace} id="trends-workspace" aria-labelledby="trends-feed-heading">
@@ -302,11 +323,20 @@ export default function TrendsDashboard({
                 </div>
               ) : (
                 <>
-                  <ul className={styles.rows + (feed === 'hashtags' ? ' ' + styles.hashtagRows : '')}
-                    aria-label={info.heading}>
+                  {hasMusicRankHistory && (
+                    <p className={styles.seed}>Daily change uses each track’s latest two consecutive chart dates. Best rank covers up to 30 days.</p>
+                  )}
+                  <ul className={rowListClass} aria-label={info.heading}>
                     {feed === 'hashtags' && (
                       <li aria-hidden="true" className={styles.columns}>
                         <span>Rank</span><span>Hashtag</span><span>Views</span><span>Posts</span><span />
+                      </li>
+                    )}
+                    {hasMusicRankHistory && (
+                      <li aria-hidden="true" className={styles.musicColumns}>
+                        <div className={styles.columns}>
+                          <span>Rank</span><span>Track</span><span>Daily change</span><span>Best rank</span><span />
+                        </div>
                       </li>
                     )}
                     {visibleRows.map((row) => {
@@ -315,7 +345,7 @@ export default function TrendsDashboard({
                       const playing = rowPreview?.status === 'playing'
 
                       return (
-                        <li key={row.id} className={previewUrl ? styles.previewRow : undefined}>
+                        <li key={row.id} className={previewUrl || hasMusicRankHistory ? styles.previewRow : undefined}>
                           <a className={styles.row} href={row.href} target="_blank" rel="noopener noreferrer">
                             <span className={styles.rank}><span className={styles.srOnly}>Rank </span>{row.rank}</span>
                             <span className={styles.rowTitle}>
@@ -331,6 +361,18 @@ export default function TrendsDashboard({
                                   <span className={styles.metricName}>Posts</span> {row.posts === undefined ? '—' : compact.format(row.posts)}
                                 </span>
                               </>
+                            )}
+                            {hasMusicRankHistory && (
+                              <span className={styles.musicMetrics}>
+                                <span className={styles.metric}>
+                                  <span className={styles.metricName}>Daily change</span>{' '}
+                                  {row.dailyRankChange === undefined ? <MissingRank /> : <DailyRankChange change={row.dailyRankChange} />}
+                                </span>
+                                <span className={styles.metric}>
+                                  <span className={styles.metricName}>Best rank</span>{' '}
+                                  {row.bestDailyRank ?? <MissingRank />}
+                                </span>
+                              </span>
                             )}
                             <span className={styles.rowArrow} aria-hidden="true">↗</span>
                           </a>

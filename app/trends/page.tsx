@@ -31,11 +31,12 @@ export default async function TrendsPage({ searchParams }: {
   const period = searchParams.period && isPeriod(searchParams.period) ? searchParams.period : '7DAY'
   const feed = feeds.find((item) => item === searchParams.feed) ?? 'hashtags'
   // Configure this slot after adding the Trends page to AdSense Auto ads exclusions.
-  const adSlot = process.env.TTWRAPPER_TRENDS_AD_SLOT
+  const configuredSlot = process.env.TTWRAPPER_TRENDS_AD_SLOT
+  const manualAdSlot = configuredSlot && /^\d+$/.test(configuredSlot) ? configuredSlot : undefined
 
   return (
     <>
-      <ConsentManager locale="en" dict={dict.consent} enableAds={false} />
+      <ConsentManager locale="en" dict={dict.consent} enableAds={!manualAdSlot} />
       <Header locale="en" nav={dict.nav} />
       <main className={styles.page} id="trends">
         <header className={styles.hero}>
@@ -46,7 +47,7 @@ export default async function TrendsPage({ searchParams }: {
           <TrendsInstall />
         </header>
         <TrendsDashboard initialMarket={market} initialFeed={feed} initialPeriod={period} />
-        {adSlot && /^\d+$/.test(adSlot) && <TrendsAd slot={adSlot} />}
+        {manualAdSlot && <TrendsAd slot={manualAdSlot} />}
       </main>
       <Footer locale="en" dict={dict} />
     </>

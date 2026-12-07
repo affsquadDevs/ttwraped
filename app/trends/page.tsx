@@ -11,7 +11,7 @@ import styles from './trends.module.css'
 
 const title = 'TikTok Trends by Country | TTWrapper'
 const description =
-  'Compare trending hashtags by country and time period with data from TikTok’s official Discovery API. Explore music and search ideas when available.'
+  'Compare trending hashtags by country and time period with data from TikTok’s official Discovery API. TTWrapper Trends is an app approved by TikTok.'
 
 export const metadata: Metadata = {
   title,

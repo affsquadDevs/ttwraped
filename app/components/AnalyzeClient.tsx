@@ -613,6 +613,11 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
         {!userData && !loading && (
           <a href="#how-to-get-data" className="how-to-link">{t.howToLink}</a>
         )}
+        {locale === 'en' && !userData && !loading && (
+          <Link href="/blog/tiktok-wrapped-upload-not-working" className="how-to-link">
+            Fix TikTok Wrapped ZIP and JSON upload errors
+          </Link>
+        )}
       </div>
 
       {!userData && (

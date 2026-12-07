@@ -68,6 +68,7 @@ export interface TrendRow {
   rank: number
   title: string
   subtitle?: string
+  previewUrl?: string
   views?: number
   posts?: number
   href: string

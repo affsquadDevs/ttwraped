@@ -77,6 +77,17 @@ function searchLink(query: string): string {
   return `${TIKTOK_SITE}/search?q=${encodeURIComponent(query)}`
 }
 
+function readPreviewUrl(value: unknown): string | undefined {
+  if (typeof value !== 'string' || value.length > 4096) return undefined
+
+  try {
+    const url = new URL(value)
+    if (url.protocol === 'https:' && url.hostname && !url.username && !url.password) return url.href
+  } catch {
+    // A track can still be displayed if TikTok returns an invalid preview URL.
+  }
+}
+
 function hashtagRow(value: unknown, index: number): TrendRow | undefined {
   if (!isRecord(value)) return undefined
   const id = readText(value.hashtag_id)
@@ -104,6 +115,7 @@ function musicRow(value: unknown, index: number): TrendRow | undefined {
     id,
     title,
     subtitle: artist,
+    previewUrl: readPreviewUrl(value.preview_url),
     rank: readCount(value.rank_position) || index + 1,
     href: searchLink(artist ? `${title} ${artist}` : title),
   }
@@ -169,7 +181,7 @@ const cachedTrends = unstable_cache(
     )
     return ready(normalizeRows(suggestions, 20, keywordRow), seed)
   },
-  ['tiktok-discovery-v1'],
+  ['tiktok-discovery-v2'],
   { revalidate: 900 },
 )
 

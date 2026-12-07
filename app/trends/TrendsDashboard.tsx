@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { feeds, markets, periods, type Feed, type Market, type Period, type TrendResponse } from '@/lib/trends/markets'
 import styles from './trends.module.css'
 
@@ -24,7 +24,7 @@ const feedInfo: Record<Feed, {
     name: 'Music',
     icon: '♫',
     heading: 'Trending music',
-    description: 'Discover popular tracks from TikTok’s Commercial Music Library.',
+    description: 'Preview popular tracks from TikTok’s Commercial Music Library to choose music for your next TikTok post.',
     source: 'https://ads.tiktok.com/business/creativecenter/inspiration/popular/music/pc/en',
     sourceLabel: 'TikTok’s live music charts',
   },
@@ -52,6 +52,17 @@ const periodEntries = Object.entries(periods) as [Period, string][]
 const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
 
 type Loaded = { key: string; data: TrendResponse }
+type PreviewPlayer = { rowId: string; audio: HTMLAudioElement; playAttempt: number }
+type PreviewState = { rowId: string; status: 'playing' | 'error' }
+
+function releaseAudio(audio: HTMLAudioElement) {
+  audio.onpause = null
+  audio.onended = null
+  audio.onerror = null
+  audio.pause()
+  audio.removeAttribute('src')
+  audio.load()
+}
 
 export default function TrendsDashboard({
   initialMarket,
@@ -69,12 +80,15 @@ export default function TrendsDashboard({
   const [visibleCount, setVisibleCount] = useState(MAX_INITIAL_ROWS)
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   const [retry, setRetry] = useState(0)
+  const [preview, setPreview] = useState<PreviewState | null>(null)
+  const previewPlayer = useRef<PreviewPlayer | null>(null)
   const isRegional = feed === 'hashtags' || feed === 'music'
   const info = feedInfo[feed]
   const request = new URLSearchParams({ feed, country: isRegional ? market : 'US', period: isRegional ? period : '7DAY' })
   const requestUrl = '/api/trends?' + request.toString()
   const key = requestUrl + '|' + retry
   const result = loaded?.key === key ? loaded.data : null
+  const search = filter.trim().replace(/^#/, '').toLocaleLowerCase('en')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -104,13 +118,65 @@ export default function TrendsDashboard({
     if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url.href)
   }, [feed, market, period])
 
+  useEffect(() => {
+    setPreview(null)
+    return () => {
+      const current = previewPlayer.current
+      previewPlayer.current = null
+      if (current) releaseAudio(current.audio)
+    }
+  }, [key, search])
+
   function changeFeed(value: Feed) {
     setFeed(value)
     setFilter('')
     setVisibleCount(MAX_INITIAL_ROWS)
   }
 
-  const search = filter.trim().replace(/^#/, '').toLocaleLowerCase('en')
+  function showPreviewError(player: PreviewPlayer) {
+    if (previewPlayer.current !== player) return
+
+    previewPlayer.current = null
+    releaseAudio(player.audio)
+    setPreview({ rowId: player.rowId, status: 'error' })
+  }
+
+  function togglePreview(rowId: string, previewUrl: string) {
+    let player = previewPlayer.current
+
+    if (player?.rowId === rowId && !player.audio.paused && !player.audio.ended) {
+      player.playAttempt++
+      player.audio.pause()
+      setPreview(null)
+      return
+    }
+
+    if (player?.rowId !== rowId) {
+      if (player) releaseAudio(player.audio)
+
+      const audio = new Audio()
+      const nextPlayer: PreviewPlayer = { rowId, audio, playAttempt: 0 }
+      previewPlayer.current = nextPlayer
+      const clearPlaying = () => {
+        if (previewPlayer.current === nextPlayer && (audio.paused || audio.ended)) setPreview(null)
+      }
+
+      audio.preload = 'none'
+      audio.onpause = clearPlaying
+      audio.onended = clearPlaying
+      audio.onerror = () => showPreviewError(nextPlayer)
+      audio.src = previewUrl
+      player = nextPlayer
+    }
+
+    const activePlayer = player
+    const attempt = ++activePlayer.playAttempt
+    setPreview({ rowId, status: 'playing' })
+    void activePlayer.audio.play().catch(() => {
+      if (activePlayer.playAttempt === attempt) showPreviewError(activePlayer)
+    })
+  }
+
   const rows = result?.status === 'ready'
     ? result.rows.filter((row) => [row.title, row.subtitle].some((value) => value?.toLocaleLowerCase('en').includes(search)))
     : []
@@ -243,28 +309,44 @@ export default function TrendsDashboard({
                         <span>Rank</span><span>Hashtag</span><span>Views</span><span>Posts</span><span />
                       </li>
                     )}
-                    {visibleRows.map((row) => (
-                      <li key={row.id}>
-                        <a className={styles.row} href={row.href} target="_blank" rel="noopener noreferrer">
-                          <span className={styles.rank}><span className={styles.srOnly}>Rank </span>{row.rank}</span>
-                          <span className={styles.rowTitle}>
-                            <strong>{feed === 'hashtags' ? '#' : ''}{row.title}</strong>
-                            {row.subtitle && <span>{row.subtitle}</span>}
-                          </span>
-                          {feed === 'hashtags' && (
-                            <>
-                              <span className={styles.metric}>
-                                <span className={styles.metricName}>Views</span> {row.views === undefined ? '—' : compact.format(row.views)}
-                              </span>
-                              <span className={styles.metric}>
-                                <span className={styles.metricName}>Posts</span> {row.posts === undefined ? '—' : compact.format(row.posts)}
-                              </span>
-                            </>
+                    {visibleRows.map((row) => {
+                      const previewUrl = feed === 'music' ? row.previewUrl : undefined
+                      const rowPreview = preview?.rowId === row.id ? preview : null
+                      const playing = rowPreview?.status === 'playing'
+
+                      return (
+                        <li key={row.id} className={previewUrl ? styles.previewRow : undefined}>
+                          <a className={styles.row} href={row.href} target="_blank" rel="noopener noreferrer">
+                            <span className={styles.rank}><span className={styles.srOnly}>Rank </span>{row.rank}</span>
+                            <span className={styles.rowTitle}>
+                              <strong>{feed === 'hashtags' ? '#' : ''}{row.title}</strong>
+                              {row.subtitle && <span>{row.subtitle}</span>}
+                            </span>
+                            {feed === 'hashtags' && (
+                              <>
+                                <span className={styles.metric}>
+                                  <span className={styles.metricName}>Views</span> {row.views === undefined ? '—' : compact.format(row.views)}
+                                </span>
+                                <span className={styles.metric}>
+                                  <span className={styles.metricName}>Posts</span> {row.posts === undefined ? '—' : compact.format(row.posts)}
+                                </span>
+                              </>
+                            )}
+                            <span className={styles.rowArrow} aria-hidden="true">↗</span>
+                          </a>
+                          {previewUrl && (
+                            <button className={styles.previewButton} type="button"
+                              aria-label={`${playing ? 'Pause' : 'Play'} preview of ${row.title}`}
+                              onClick={() => togglePreview(row.id, previewUrl)}>
+                              <span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span>
+                            </button>
                           )}
-                          <span className={styles.rowArrow} aria-hidden="true">↗</span>
-                        </a>
-                      </li>
-                    ))}
+                          {previewUrl && rowPreview?.status === 'error' && (
+                            <p className={styles.previewError} role="status">Preview unavailable. Use the track link to listen on TikTok.</p>
+                          )}
+                        </li>
+                      )
+                    })}
                   </ul>
                   {visibleCount < rows.length && (
                     <div className={styles.showMore}>

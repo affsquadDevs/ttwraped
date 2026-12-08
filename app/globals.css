@@ -337,7 +337,8 @@ body::after {
 }
 
 #how-to-get-data,
-#upload-section {
+#upload-section,
+#wrap-results {
   scroll-margin-top: 5rem;
 }
 

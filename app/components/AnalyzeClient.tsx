@@ -487,7 +487,16 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
     if (lastRenderedAnalysis.current === analysis) return
 
     lastRenderedAnalysis.current = analysis
-    if (analysis && hasRecapStats(analysis.data)) trackWrapCompleted(analysis.fileType)
+    if (!analysis || !hasRecapStats(analysis.data)) return
+
+    trackWrapCompleted(analysis.fileType)
+
+    const results = resultsRef.current
+    if (!results || !window.matchMedia('(max-width: 768px)').matches) return
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    results.focus({ preventScroll: true })
+    results.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'instant' : 'smooth' })
   }, [analysis])
 
   const selectFile = (f: File) => {
@@ -685,7 +694,7 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
       )}
 
       {userData && (
-        <section ref={resultsRef} aria-label={r.yourStats} tabIndex={-1}>
+        <section id="wrap-results" ref={resultsRef} aria-label={r.yourStats} tabIndex={-1}>
           {(userData.username || userData.displayName) && (
             <div className="card profile-card">
               <div className="profile-header">

@@ -1,12 +1,18 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
+import { trackWrapPlatformClick, trackWrapSharing } from '@/lib/analytics'
 import type { Locale } from '@/lib/i18n/config'
 import { wrapShareCopy } from '@/lib/i18n/wrap-share-copy'
 import type { WrapShareCard } from '@/lib/wrap-share-card'
 import styles from './WrapShare.module.css'
 
 type ShareImage = { file: File; url: string; canShare: boolean }
+const platforms = [
+  { destination: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/' },
+  { destination: 'facebook', name: 'Facebook', href: 'https://www.facebook.com/' },
+  { destination: 'tiktok', name: 'TikTok', href: 'https://www.tiktok.com/' },
+] as const
 
 function canShareImage(file: File) {
   try {
@@ -83,9 +89,13 @@ export default function WrapShare({ card, locale }: { card: WrapShareCard; local
 
   async function shareImage(file: File) {
     setShareError(false)
+    const trackedClick = trackWrapSharing('wrap_share_clicked')
     try {
       // The file is ready before the click so the system sheet can use that gesture.
-      await navigator.share({ files: [file] })
+      const handoff = navigator.share({ files: [file] })
+      if (!handoff) throw new Error('Sharing unavailable')
+      await handoff
+      if (trackedClick) trackWrapSharing('wrap_share_handoff')
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') return
       if (dialogRef.current?.open) setShareError(true)
@@ -132,9 +142,23 @@ export default function WrapShare({ card, locale }: { card: WrapShareCard; local
                     </button>
                   )}
                   <a className={readyImage.canShare ? styles.secondary : styles.primary}
-                    href={readyImage.url} download={readyImage.file.name}>{copy.download}</a>
+                    href={readyImage.url} download={readyImage.file.name}
+                    onClick={() => trackWrapSharing('wrap_save_clicked')}>{copy.download}</a>
                 </div>
                 {shareError && <p className={styles.error} role="status">{copy.shareError}</p>}
+                <div className={styles.platforms}>
+                  <p>{copy.openAppTip}</p>
+                  <ul>
+                    {platforms.map(({ destination, name, href }) => (
+                      <li key={destination}>
+                        <a href={href} target="_blank" rel="noopener noreferrer"
+                          onClick={() => trackWrapPlatformClick(destination)}>
+                          {name} <span aria-hidden="true">↗</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <details className={styles.instructions} open={!readyImage.canShare}>
                   <summary>{copy.instructions}</summary>
                   <ul>

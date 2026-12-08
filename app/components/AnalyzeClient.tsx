@@ -1,12 +1,15 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import Link from 'next/link'
 import JSZip from 'jszip'
+import WrapShare from './WrapShare'
 import WrapTrendsPrompt from './WrapTrendsPrompt'
 import { trackWrapStarted, trackWrapCompleted, type WrapFileType } from '@/lib/analytics'
 import { localizedPath, type Locale } from '@/lib/i18n/config'
 import type { Dictionary } from '@/lib/i18n/dictionaries/en'
+import { wrapShareCopy } from '@/lib/i18n/wrap-share-copy'
+import type { WrapShareCard } from '@/lib/wrap-share-card'
 
 function SlotNumber({ value, delay = 0 }: { value: number; delay?: number }) {
   const [phase, setPhase] = useState<'waiting' | 'spinning' | 'slowing' | 'done'>('waiting')
@@ -423,6 +426,41 @@ function hasRecapStats(data: UserData): boolean {
   )
 }
 
+function getShareCard(data: UserData, locale: Locale, labels: Dictionary['analyze']['results']): WrapShareCard | null {
+  const copy = wrapShareCopy[locale]
+  const format = new Intl.NumberFormat(locale)
+  const candidates: [string, number | undefined][] = [
+    [labels.videosWatched, data.totalVideosWatched],
+    [copy.estimatedHours, data.estimatedWatchHours],
+    [labels.videosLiked, data.likedVideosCount],
+    [labels.favorites, data.favoriteVideosCount],
+    [labels.shares, data.totalShares],
+    [labels.comments, data.totalComments],
+    [labels.livesWatched, data.watchedLiveStreams],
+    [labels.favoriteSounds, data.favoriteSoundsCount],
+    [labels.favoriteEffects, data.favoriteEffectsCount],
+    [labels.favoriteHashtags, data.favoriteHashtagsCount],
+    [labels.totalSearches, data.totalSearches],
+    [labels.followers, data.followerCount],
+    [labels.following, data.followingCount],
+  ]
+  const stats = candidates.flatMap(([label, count]) => (
+    typeof count === 'number' && Number.isFinite(count) && count >= 0
+      ? [{ label, value: format.format(count) }]
+      : []
+  )).slice(0, 3)
+  if (stats.length === 0) return null
+
+  return {
+    title: copy.cardTitle,
+    stats,
+    rank: data.estimatedWatchHours === undefined ? undefined : {
+      label: labels.yourRank,
+      title: getRank(data.estimatedWatchHours).title,
+    },
+  }
+}
+
 interface AnalysisResult {
   data: UserData
   fileType: WrapFileType
@@ -441,6 +479,9 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
   const lastRenderedAnalysis = useRef<AnalysisResult | null>(null)
   const resultsRef = useRef<HTMLElement>(null)
   const userData = analysis?.data
+  const shareCard = useMemo(() => (
+    userData && hasRecapStats(userData) ? getShareCard(userData, locale, r) : null
+  ), [userData, locale, r])
 
   useEffect(() => {
     if (lastRenderedAnalysis.current === analysis) return
@@ -693,6 +734,7 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
           {userData.estimatedWatchHours !== undefined && (
             <div className="card rank-card"><SlotMachine hours={userData.estimatedWatchHours} label={r.yourRank} /></div>
           )}
+          {shareCard && <WrapShare card={shareCard} locale={locale} />}
 
           <div className="card">
             <h2 className="section-title">{r.whenActive}</h2>

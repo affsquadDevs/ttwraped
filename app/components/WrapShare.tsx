@@ -1,18 +1,13 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import { trackWrapPlatformClick, trackWrapSharing } from '@/lib/analytics'
+import { trackWrapSharing } from '@/lib/analytics'
 import type { Locale } from '@/lib/i18n/config'
 import { wrapShareCopy } from '@/lib/i18n/wrap-share-copy'
 import type { WrapShareCard } from '@/lib/wrap-share-card'
 import styles from './WrapShare.module.css'
 
 type ShareImage = { file: File; url: string; canShare: boolean }
-const platforms = [
-  { destination: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/' },
-  { destination: 'facebook', name: 'Facebook', href: 'https://www.facebook.com/' },
-  { destination: 'tiktok', name: 'TikTok', href: 'https://www.tiktok.com/' },
-] as const
 
 function canShareImage(file: File) {
   try {
@@ -146,19 +141,6 @@ export default function WrapShare({ card, locale }: { card: WrapShareCard; local
                     onClick={() => trackWrapSharing('wrap_save_clicked')}>{copy.download}</a>
                 </div>
                 {shareError && <p className={styles.error} role="status">{copy.shareError}</p>}
-                <div className={styles.platforms}>
-                  <p>{copy.openAppTip}</p>
-                  <ul>
-                    {platforms.map(({ destination, name, href }) => (
-                      <li key={destination}>
-                        <a href={href} target="_blank" rel="noopener noreferrer"
-                          onClick={() => trackWrapPlatformClick(destination)}>
-                          {name} <span aria-hidden="true">↗</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
                 <details className={styles.instructions} open={!readyImage.canShare}>
                   <summary>{copy.instructions}</summary>
                   <ul>

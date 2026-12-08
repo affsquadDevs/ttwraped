@@ -6,8 +6,7 @@ const GA4_MEASUREMENT_ID = 'G-B0PLJPN4GJ'
 
 export type WrapFileType = 'json' | 'zip'
 type WrapSharingEvent = 'wrap_share_clicked' | 'wrap_share_handoff' | 'wrap_save_clicked'
-type WrapShareDestination = 'instagram' | 'facebook' | 'tiktok'
-type WrapEvent = 'wrap_analysis_started' | 'wrap_completed' | WrapSharingEvent | 'wrap_platform_clicked'
+type WrapEvent = 'wrap_analysis_started' | 'wrap_completed' | WrapSharingEvent
 
 declare global {
   interface Window {
@@ -24,7 +23,7 @@ function hasAnalyticsConsent(): boolean {
   }
 }
 
-function sendWrapEvent(event: WrapEvent, params?: { file_type?: WrapFileType; share_destination?: WrapShareDestination }) {
+function sendWrapEvent(event: WrapEvent, params?: { file_type: WrapFileType }) {
   if (typeof window.gtag !== 'function') return false
 
   try {
@@ -53,8 +52,4 @@ export function trackWrapCompleted(fileType: WrapFileType) {
 
 export function trackWrapSharing(event: WrapSharingEvent) {
   return hasAnalyticsConsent() && sendWrapEvent(event)
-}
-
-export function trackWrapPlatformClick(destination: WrapShareDestination) {
-  if (hasAnalyticsConsent()) sendWrapEvent('wrap_platform_clicked', { share_destination: destination })
 }

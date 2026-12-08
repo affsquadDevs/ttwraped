@@ -113,36 +113,6 @@
 .secondary { background: #2b1d42; border-color: #675180; color: #f8f3ff; }
 .body > .secondary { grid-column: 1 / -1; justify-self: center; }
 
-.platforms { margin-block-start: .9rem; }
-.platforms p { margin: 0 0 .45rem; color: #e2d7ee; font-size: .88rem; line-height: 1.5; }
-.platforms ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .35rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.platforms a {
-  display: flex;
-  min-block-size: 44px;
-  align-items: center;
-  justify-content: center;
-  gap: .18rem;
-  padding: .35rem .2rem;
-  border: 1px solid #675180;
-  border-radius: .6rem;
-  color: #f8f3ff;
-  font-size: .78rem;
-  font-weight: 700;
-  text-align: center;
-  text-decoration: none;
-}
-
-.platforms a:hover { background: #402d58; }
-.platforms a span { color: #d3baff; }
-
 .instructions {
   margin-block-start: .9rem;
   border-block-start: 1px solid #503b69;

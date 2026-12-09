@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import ConsentManager from '@/app/components/ConsentManager'
+import EmailSignup from '@/app/components/EmailSignup'
 import Footer from '@/app/components/Footer'
 import Header from '@/app/components/Header'
 import TrendsInstall from '@/app/components/TrendsInstall'
@@ -47,6 +48,7 @@ export default async function TrendsPage({ searchParams }: {
           <TrendsInstall />
         </header>
         <TrendsDashboard initialMarket={market} initialFeed={feed} initialPeriod={period} />
+        <EmailSignup topic="trends" />
         {manualAdSlot && <TrendsAd slot={manualAdSlot} />}
       </main>
       <Footer locale="en" dict={dict} />

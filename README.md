@@ -105,3 +105,13 @@ TikTok exports data in the following format:
   }
 }
 ```
+
+### Email signups
+
+Create two Brevo hosted signup forms with email as the only required contact field.
+Use double opt-in and separate lists for the Wrapped reminder and Trends roundup.
+Set the hosted form URLs as `NEXT_PUBLIC_WRAPPED_SIGNUP_URL` and
+`NEXT_PUBLIC_TRENDS_SIGNUP_URL` in the production environment and redeploy.
+The matching placement is hidden until its HTTPS Brevo form URL is set. The hosted
+form loads only after a visitor chooses to sign up. Neither placement passes
+analysis results or uploaded content to Brevo.

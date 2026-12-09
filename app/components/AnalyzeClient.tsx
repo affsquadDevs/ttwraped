@@ -5,6 +5,7 @@ import Link from 'next/link'
 import JSZip from 'jszip'
 import WrapShare from './WrapShare'
 import WrapTrendsPrompt from './WrapTrendsPrompt'
+import EmailSignup from './EmailSignup'
 import { trackWrapStarted, trackWrapCompleted, type WrapFileType } from '@/lib/analytics'
 import { localizedPath, type Locale } from '@/lib/i18n/config'
 import type { Dictionary } from '@/lib/i18n/dictionaries/en'
@@ -902,6 +903,7 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
         </section>
       )}
 
+      {userData && hasRecapStats(userData) && <EmailSignup topic="wrapped" />}
       {userData && hasRecapStats(userData) && <WrapTrendsPrompt locale={locale} resultsRef={resultsRef} />}
     </div>
   )

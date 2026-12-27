@@ -1,7 +1,30 @@
 import React from 'react'
 import Link from 'next/link'
+import { headers } from 'next/headers'
+import ConsentManager from '@/app/components/ConsentManager'
+import Footer from '@/app/components/Footer'
+import Header from '@/app/components/Header'
+import { defaultLocale, toLocale } from '@/lib/i18n/config'
+import { getDictionary } from '@/lib/i18n/get-dictionary'
+import LocalizedNotFound from './LocalizedNotFound'
 
-export default function NotFound() {
+export default async function NotFound() {
+  const requestHeaders = headers()
+  const pathname = requestHeaders.get('x-pathname') ?? ''
+
+  if (/^\/blog\/[^/]+$/.test(pathname)) {
+    const locale = toLocale(requestHeaders.get('x-locale') ?? defaultLocale)
+    const dict = await getDictionary(locale)
+    return (
+      <>
+        <ConsentManager locale={locale} dict={dict.consent} />
+        <Header locale={locale} nav={dict.nav} />
+        <LocalizedNotFound locale={locale} copy={dict.notFound} />
+        <Footer locale={locale} dict={dict} />
+      </>
+    )
+  }
+
   return (
     <div className="container">
       <div className="card" style={{ textAlign: 'center' }}>

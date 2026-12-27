@@ -7,6 +7,10 @@ const nextConfig = {
   experimental: {
     serverComponentsExternalPackages: ['@vercel/blob'],
   },
+  async rewrites() {
+    // Keep the site-wide 404 document when Next.js 14 uses multiple root layouts.
+    return { fallback: [{ source: '/:path*', destination: '/404' }] }
+  },
   async headers() {
     return [
       {

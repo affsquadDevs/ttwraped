@@ -1,14 +1,14 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { locales, toLocale, localizedUrl } from '@/lib/i18n/config'
+import { toLocale, localizedUrl } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/get-dictionary'
 import { pageMetadata } from '@/lib/i18n/metadata'
 import { getPost, postSlugs } from '@/lib/blog/registry'
 import BlogArticle from '@/app/components/BlogArticle'
 
 export function generateStaticParams() {
-  return locales.flatMap((lang) => postSlugs().map((slug) => ({ lang, slug })))
+  return postSlugs().map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: { params: { lang: string; slug: string } }): Promise<Metadata> {

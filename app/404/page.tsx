@@ -1,13 +1,5 @@
 import React from 'react'
 import Link from 'next/link'
-import type { Metadata } from 'next'
-
-export const metadata: Metadata = {
-  title: 'Page Not Found (404) - TikTok Wrapped',
-  description:
-    'The page you are looking for could not be found. Explore TikTok Wrapped — analyze your TikTok data export, see an example, or read our guides.',
-  robots: { index: false, follow: true },
-}
 
 export default function NotFound() {
   return (

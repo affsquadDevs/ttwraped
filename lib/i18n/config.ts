@@ -63,7 +63,8 @@ export function toLocale(value: string): Locale {
 /** Remove a leading locale prefix from a pathname, returning the base path. */
 export function stripLocalePrefix(pathname: string): string {
   const seg = pathname.split('/')[1] ?? ''
-  if ((locales as readonly string[]).includes(seg) && seg !== defaultLocale) {
+  // Prerendered English pages use the internal /en path before the rewrite.
+  if (isLocale(seg)) {
     return pathname.slice(seg.length + 1) || '/'
   }
   return pathname || '/'

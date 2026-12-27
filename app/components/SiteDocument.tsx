@@ -1,12 +1,9 @@
-import './globals.css'
+import '../globals.css'
 import type { Metadata, Viewport } from 'next'
-import { headers } from 'next/headers'
 import React from 'react'
-import { defaultLocale, isLocale } from '@/lib/i18n/config'
+import type { Locale } from '@/lib/i18n/config'
 
-// Root layout: renders <html>/<body> and all site-wide <head> tags.
-// The locale is provided by middleware via the x-locale header; per-page
-// titles/descriptions/hreflang are set by each route's generateMetadata.
+// Shared by the root layouts. Pages provide their own titles and alternates.
 export const metadata: Metadata = {
   metadataBase: new URL('https://ttwrapper.com'),
   title: 'Your 2026 TikTok Wrapped — Watch Time, Top Creators & Rank',
@@ -44,14 +41,13 @@ export const viewport: Viewport = {
   ],
 }
 
-export default function RootLayout({
+export default function SiteDocument({
   children,
+  lang,
 }: {
   children: React.ReactNode
+  lang: Locale
 }) {
-  const headerLocale = headers().get('x-locale') ?? defaultLocale
-  const lang = isLocale(headerLocale) ? headerLocale : defaultLocale
-
   return (
     <html lang={lang}>
       <head>

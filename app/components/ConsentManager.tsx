@@ -19,7 +19,7 @@ interface ConsentDict {
 
 /**
  * Cookie-consent banner wired to Google Consent Mode v2. The default consent
- * (all denied) is set in <head> before any tag loads (app/layout.tsx). GTM +
+ * (all denied) is set in <head> before any tag loads (SiteDocument). GTM +
  * AdSense are injected only after consent is granted. AdSense also requires
  * the approved origin baked into the Vercel production build.
  */

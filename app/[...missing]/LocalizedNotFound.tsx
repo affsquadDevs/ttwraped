@@ -1,13 +1,9 @@
 import React from 'react'
 import Link from 'next/link'
-import { headers } from 'next/headers'
-import { toLocale, localizedPath } from '@/lib/i18n/config'
-import { getDictionary } from '@/lib/i18n/get-dictionary'
+import { localizedPath, type Locale } from '@/lib/i18n/config'
+import type { Dictionary } from '@/lib/i18n/dictionaries/en'
 
-export default async function NotFound() {
-  const locale = toLocale(headers().get('x-locale') ?? 'en')
-  const dict = await getDictionary(locale)
-  const nf = dict.notFound
+export default function LocalizedNotFound({ locale, copy: nf }: { locale: Locale; copy: Dictionary['notFound'] }) {
   const lp = (p: string) => localizedPath(p, locale)
   const linkStyle = { padding: '0.6rem 1.2rem', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 50 }
 

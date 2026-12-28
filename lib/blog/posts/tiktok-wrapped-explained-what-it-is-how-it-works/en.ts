@@ -35,7 +35,7 @@ export const content: PostContent = {
     },
     {
       type: 'p',
-      text: 'The goal is not to change or estimate data, but to interpret existing information in a user-friendly way.',
+      text: 'TTWrapper counts entries in your file and estimates viewing hours. See [[/blog/how-accurate-is-tiktok-wrapped:how accurate TikTok Wrapped is]] for a four-entry test you can check by hand.',
     },
     { type: 'h2', text: 'Is TikTok Wrapped an Official TikTok Feature?' },
     { type: 'p', text: 'No. TikTok Wrapped is not an official TikTok feature.' },

@@ -602,7 +602,7 @@ export default function AnalyzeClient({ dict, locale }: { dict: Dictionary; loca
               <div key={i} className="step">
                 <div className="step-number">{i + 1}</div>
                 <div className="step-image">
-                  <img src={`/images/2025-12-13%2019.2${[2, 3, 3, 3][i]}.${['57', '02', '06', '09'][i]}.jpg`} alt={step.alt} loading="lazy" decoding="async" />
+                  <img src={`/images/2025-12-13%2019.2${[2, 3, 3, 3][i]}.${['57', '02', '06', '09'][i]}.jpg`} alt={step.alt} width={590} height={1280} loading="lazy" decoding="async" />
                 </div>
                 <div className="step-content">
                   <h3>{step.title}</h3>

@@ -1,4 +1,5 @@
 import type { BlogPost } from './types'
+import { post as wrappedAccuracy } from './posts/how-accurate-is-tiktok-wrapped'
 import { post as tiktokTrends } from './posts/how-to-find-tiktok-trends'
 import { post as wrappedUploadFixes } from './posts/tiktok-wrapped-upload-not-working'
 import { post as wrapped2026 } from './posts/tiktok-wrapped-2026'
@@ -18,6 +19,7 @@ import { post as howToDownload } from './posts/how-to-download-analyze-tiktok-da
 
 // Newest first (drives blog index ordering).
 export const posts: BlogPost[] = [
+  wrappedAccuracy,
   wrappedUploadFixes,
   tiktokTrends,
   wrapped2026,

@@ -99,7 +99,7 @@ export const content: PostContent = {
     },
     {
       type: "p",
-      text: "Doing this by hand across thousands of entries is tedious and error-prone. A tool like [[home:TikTok Wrapped]] performs this grouping automatically and turns it into readable summaries. You can [[example:view an example wrapped]] to see what the output looks like, or [[analyze:analyze your own export]] directly.",
+      text: "Doing this by hand across thousands of entries is tedious and error-prone. The [[home:TikTok Wrapped]] hours card uses a different calculation. See [[/blog/how-accurate-is-tiktok-wrapped:how gaps affect watch time estimates]]. You can [[example:view an example wrapped]] to see what the output looks like, or [[analyze:analyze your own export]] directly.",
     },
     {
       type: "h2",

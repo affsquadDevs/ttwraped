@@ -94,12 +94,14 @@ export default function BlogArticle({
   date,
   backLabel,
   faqHeading,
+  updatedLabel,
 }: {
   content: PostContent
   locale: Locale
   date: string
   backLabel: string
   faqHeading: string
+  updatedLabel: string
 }) {
   const formattedDate = new Date(date).toLocaleDateString(locale, {
     year: 'numeric',
@@ -115,6 +117,13 @@ export default function BlogArticle({
         <header className="blog-post-header">
           <h1 className="blog-post-main-title">{content.title}</h1>
           <time dateTime={date} className="blog-post-date">{formattedDate}</time>
+          {content.updated && (
+            <time dateTime={content.updated} className="blog-post-date">
+              {' · '}{updatedLabel}{' '}{new Date(content.updated).toLocaleDateString(locale, {
+                year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+              })}
+            </time>
+          )}
         </header>
 
         <div className="blog-post-content">

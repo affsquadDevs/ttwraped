@@ -14,6 +14,7 @@ export type Block =
   | { type: 'figure'; src: string; width: number; height: number; alt: string; caption: string }
 
 export interface PostContent {
+  updated?: string // ISO date of a substantive revision to this translation
   title: string
   description: string
   intro: string

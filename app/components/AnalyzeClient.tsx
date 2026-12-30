@@ -256,7 +256,11 @@ function analyzeTikTokData(data: any): UserData {
   if (profile) {
     result.username = profile.userName
     result.displayName = profile.displayName
-    result.profilePhoto = profile.profilePhoto
+    // Display embedded image bytes without fetching URLs from the export.
+    const photo = profile.profilePhoto
+    if (typeof photo === 'string' && /^data:image\/(?:avif|gif|jpeg|png|webp);base64,/i.test(photo)) {
+      result.profilePhoto = photo
+    }
     result.followerCount = profile.followerCount
     result.followingCount = profile.followingCount
   }

@@ -38,8 +38,8 @@ export default async function Home({ params }: { params: { lang: string } }) {
       <div className="hero-section">
         <h1 className="logo-text">
           <span className="cyan">Tik</span>
-          <span className="pink">Tok</span>
-          <span className="white">Wrapped</span>
+          <span className="pink">Tok</span>{' '}
+          <span className="white">Wrapped</span>{' '}
           <span className="logo-subtitle">{h.logoSubtitle}</span>
         </h1>
 

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: { lang: string; slu
     description: content.description,
     ogType: 'article',
   })
-  meta.openGraph = { ...meta.openGraph, type: 'article', publishedTime: post.date, modifiedTime: post.date }
+  meta.openGraph = { ...meta.openGraph, type: 'article', publishedTime: post.date, modifiedTime: content.updated ?? post.date }
   return meta
 }
 
@@ -48,7 +48,7 @@ export default async function BlogPostPage({ params }: { params: { lang: string;
       logo: { '@type': 'ImageObject', url: 'https://ttwrapper.com/icon.svg' },
     },
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: content.updated ?? post.date,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   }
 
@@ -80,6 +80,7 @@ export default async function BlogPostPage({ params }: { params: { lang: string;
         date={post.date}
         backLabel={dict.blog.backToBlog}
         faqHeading={dict.blog.faqHeading}
+        updatedLabel={dict.privacy.lastUpdatedLabel}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPosting) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />

@@ -62,20 +62,21 @@ export const dictionary = {
   },
 
   home: {
-    trust: ["Free", "100% private", "No login"],
+    trust: ["Free", "Local file processing", "No login"],
     logoSubtitle: 'Analyze Your TikTok Data Export',
-    heroTagline: 'Your Year on TikTok, Revealed 🎬',
+    heroTagline: 'Make your TikTok Wrapped 2026',
     analyzeFileAction: 'Analyze my file',
     getDataAction: 'Get my TikTok data',
     heroPlatformTagline:
-      'An independent platform for understanding personal TikTok activity data.',
+      'Choose your TikTok ZIP or JSON to see videos watched, estimated watch time and top searches. Your file stays in your browser.',
     features: ['Get your personality rank', 'See detailed watch stats'],
     heroDescription:
-      'TikTok Wrapped is an independent online tool that helps you understand your personal TikTok activity using your official TikTok data export. When you request your data from TikTok, it is delivered as a ZIP or JSON file containing raw activity information. TikTok Wrapped analyzes this file and converts it into clear summaries and visual insights, such as usage patterns, activity timelines, and general engagement statistics. The service works only with data you choose to upload and is intended for informational and personal analysis purposes.',
+      'Your recap covers the dates in your file. Check activity by year to see your 2026 video count, or explore peak hours and top searches across your history. Watch time is estimated at 30 seconds per video.',
     learnMoreTitle: 'Learn More About TikTok Data',
     learnMoreText:
       'TikTok allows users to download a detailed export of their personal activity data, but this information is often delivered in a technical format that can be difficult to interpret. TikTok Wrapped helps users understand how their data works, what it contains, and how it can be analyzed responsibly. Through educational guides and explanations, we focus on transparency, privacy, and clarity — helping users make sense of their own data without assumptions or platform access.',
     learnMoreLinks: [
+      { slug: 'tiktok-wrapped-2026', label: 'Where to find TikTok’s official 2026 recap of your public posts' },
       { slug: 'tiktok-wrapped-explained-what-it-is-how-it-works', label: 'TikTok Wrapped Explained: What It Is & How It Works' },
       { slug: 'how-to-download-analyze-tiktok-data', label: 'How to Download and Analyze TikTok Data' },
       { slug: 'what-your-tiktok-usage-says-about-your-digital-habits', label: 'What Your TikTok Usage Says About Your Digital Habits' },
@@ -92,7 +93,7 @@ export const dictionary = {
       'All insights are based on user-owned data exports and are intended for informational and personal understanding only.',
     howItWorksTitle: 'How TikTok Wrapped Works',
     howItWorksText:
-      'TikTok Wrapped works by analyzing official TikTok data exports that users choose to download themselves. The platform focuses on summarizing and organizing this information into readable insights without accessing user accounts or collecting additional data. Detailed instructions and analysis tools are available on a [[analyze:separate page]] for users who wish to explore their data further.',
+      'Request your data in JSON format from TikTok. When it’s ready, [[upload:open your ZIP or JSON in the analyzer]] to build your recap without signing in to TTWrapper.',
     analyzeButton: 'Analyze Your TikTok Data →',
     demoTitle: '🎬 See It In Action',
     demoDescription:
@@ -128,7 +129,7 @@ export const dictionary = {
       'Upload it here and enjoy your stats!',
     ],
     dropPrompt: 'Drop your ZIP or JSON file here',
-    dropHint: 'TikTok → Settings → Privacy → Download Data',
+    dropHint: 'TikTok → Settings and privacy → Account → Download your data',
     analyzeBtn: '🔍 Analyze',
     analyzingBtn: '⏳ Analyzing...',
     privacyNote:
@@ -349,14 +350,14 @@ export const dictionary = {
 
   meta: {
     home: {
-      title: 'Your 2026 TikTok Wrapped — Watch Time, Top Creators & Rank',
+      title: 'TikTok Wrapped 2026 — Free Watch History Analyzer',
       description:
-        'See your year on TikTok, revealed: watch time, top searches, favorite creators and a fun personality rank — built from your own data export. Free, private, and unofficial (not affiliated with TikTok).',
+        'See videos watched, estimated watch time, peak hours and top searches from your TikTok ZIP or JSON. Your file stays in your browser. No login required.',
     },
     analyze: {
       title: 'Analyze Your TikTok Data Export — Get Your 2026 Stats & Rank',
       description:
-        'Upload your TikTok data export (ZIP or JSON) and instantly see your watch time, top creators, peak hours and personality rank. Processed privately in your browser — nothing is uploaded to a server.',
+        'Open your TikTok ZIP or JSON in your browser to see videos watched, estimated watch time, peak hours and personality rank. Your file stays on your device.',
     },
     example: {
       title: 'Example TikTok Wrapped — See a Full 2026 Sample (No Upload)',

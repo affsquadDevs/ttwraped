@@ -60,20 +60,21 @@ export const dictionary: Dictionary = {
   },
 
   home: {
-    trust: ["Gratis", "100% privado", "Sin registro"],
-    logoSubtitle: 'Analiza la exportación de tus datos de TikTok',
-    heroTagline: 'Tu año en TikTok, al descubierto 🎬',
+    trust: ["Gratis", "Procesamiento local", "Sin registro"],
+    logoSubtitle: 'Analiza tu historial de TikTok',
+    heroTagline: '¿Cuántos videos viste en 2026?',
     analyzeFileAction: 'Analizar mi archivo',
     getDataAction: 'Obtener mis datos de TikTok',
     heroPlatformTagline:
-      'Una plataforma independiente para entender los datos de tu actividad personal en TikTok.',
+      'Abre tu archivo ZIP o JSON de TikTok para ver cuántos videos viste, a qué horas y qué buscaste con más frecuencia. El archivo se procesa en tu navegador.',
     features: ['Obtén tu rango de personalidad', 'Consulta estadísticas detalladas de visualización'],
     heroDescription:
-      'TikTok Wrapped es una herramienta en línea independiente que te ayuda a entender tu actividad personal en TikTok usando la exportación oficial de tus datos de TikTok. Cuando solicitas tus datos a TikTok, se entregan como un archivo ZIP o JSON que contiene información de actividad en bruto. TikTok Wrapped analiza este archivo y lo convierte en resúmenes claros e información visual, como patrones de uso, líneas de tiempo de actividad y estadísticas generales de interacción. El servicio funciona únicamente con los datos que decides subir y está destinado a fines informativos y de análisis personal.',
+      'El total incluye todo el historial del archivo. Consulta la actividad por año para ver solo el número de videos de 2026. El tiempo de visualización se estima a partir de 30 segundos por cada registro.',
     learnMoreTitle: 'Más información sobre los datos de TikTok',
     learnMoreText:
       'TikTok permite a los usuarios descargar una exportación detallada de sus datos de actividad personal, pero esta información suele entregarse en un formato técnico difícil de interpretar. TikTok Wrapped ayuda a los usuarios a comprender cómo funcionan sus datos, qué contienen y cómo pueden analizarse de forma responsable. A través de guías y explicaciones educativas, nos centramos en la transparencia, la privacidad y la claridad, ayudando a los usuarios a darle sentido a sus propios datos sin suposiciones ni acceso a la plataforma.',
     learnMoreLinks: [
+      { slug: 'tiktok-wrapped-2026', label: 'Dónde encontrar el resumen oficial de tus publicaciones públicas de 2026' },
       { slug: 'tiktok-wrapped-explained-what-it-is-how-it-works', label: 'TikTok Wrapped explicado: qué es y cómo funciona' },
       { slug: 'how-to-download-analyze-tiktok-data', label: 'Cómo descargar y analizar los datos de TikTok' },
       { slug: 'what-your-tiktok-usage-says-about-your-digital-habits', label: 'Lo que tu uso de TikTok dice sobre tus hábitos digitales' },
@@ -248,7 +249,7 @@ export const dictionary: Dictionary = {
     faqTitle: 'Preguntas frecuentes',
     faq: [
       { q: '¿Qué es TikTok Wrapped?', a: 'TikTok Wrapped es una herramienta en línea que ayuda a los usuarios a analizar y comprender mejor su actividad personal en TikTok usando la exportación oficial de sus datos de TikTok.' },
-      { q: '¿Cómo obtengo la exportación de mis datos de TikTok?', a: 'Puedes solicitar y descargar la exportación de tus datos desde la configuración de TikTok (Datos / Privacidad). Una vez que recibas el archivo ZIP de TikTok, podrás subirlo a TikTok Wrapped.' },
+      { q: '¿Cómo obtengo la exportación de mis datos de TikTok?', a: 'En TikTok, ve a Perfil → ☰ → Ajustes y privacidad → Cuenta → Descargar tus datos. Solicita todos los datos en formato JSON. Cuando estén listos, descarga el ZIP.' },
       { q: '¿Almacenan el archivo ZIP que subo?', a: 'Los archivos se procesan únicamente para generar la información que solicitas. No almacenamos ni vendemos los datos subidos y no los utilizamos para personalizar anuncios.' },
       { q: '¿TikTok Wrapped está afiliado a TikTok?', a: 'No. TikTok Wrapped es un servicio independiente y no está afiliado ni respaldado por TikTok ni ByteDance.' },
       { q: '¿TikTok Wrapped es de uso gratuito?', a: 'La funcionalidad principal del sitio web está disponible sin pago alguno. El sitio puede mostrar anuncios para cubrir los costes continuos de desarrollo y alojamiento.' },
@@ -347,14 +348,14 @@ export const dictionary: Dictionary = {
 
   meta: {
     home: {
-      title: 'Tu TikTok Wrapped 2026 — tiempo de visualización, creadores y rango',
+      title: 'TikTok Wrapped 2026 — ¿Cuántos videos viste?',
       description:
-        'Descubre tu año en TikTok: tiempo de visualización, búsquedas principales, creadores favoritos y un divertido rango de personalidad, a partir de tu propia exportación de datos. Gratis, privado y no oficial (sin afiliación con TikTok).',
+        'Abre tu ZIP o JSON de TikTok y consulta cuántos videos viste por año, el tiempo estimado y tus horas de mayor actividad. Gratis y sin iniciar sesión.',
     },
     analyze: {
-      title: 'Analiza tu exportación de datos de TikTok — estadísticas y rango 2026',
+      title: 'Analiza tu archivo de TikTok — ZIP o JSON',
       description:
-        'Sube tu exportación de datos de TikTok (ZIP o JSON) y consulta al instante tu tiempo de visualización, tus creadores favoritos, tus horas pico y tu rango de personalidad. Se procesa de forma privada en tu navegador: no se sube nada a ningún servidor.',
+        'Aprende a descargar tus datos de TikTok y abre el ZIP o JSON en tu navegador para ver tus estadísticas, búsquedas frecuentes y tiempo estimado de visualización.',
     },
     example: {
       title: 'Ejemplo de TikTok Wrapped — muestra completa 2026 (sin subir nada)',
